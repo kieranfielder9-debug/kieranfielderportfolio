@@ -176,7 +176,7 @@ h1.display{font-family:'Poppins',sans-serif;font-size:clamp(46px,8.4vw,118px);fo
 @keyframes hbBorderSpin{to{transform:rotate(360deg)}}
 
 /* SIGNAL EXPLAIN */
-.signal-explain{position:relative;background:#0A0A0A;padding:112px 0 104px;text-align:center;overflow:hidden}
+.signal-explain{position:relative;background:#0A0A0A;padding:112px 0 104px;text-align:center;overflow:hidden;overflow:clip}
 .se-wrap{position:relative;max-width:640px;margin:0 auto}
 .se-kicker{font-family:'Poppins',sans-serif;font-weight:500;font-size:clamp(24px,3.4vw,34px);color:rgba(255,255,255,.72);margin:0 0 38px}
 .se-impact{position:relative;width:100px;height:100px;margin:0 auto;display:block}
@@ -615,9 +615,24 @@ kbd{display:inline-block;min-width:22px;padding:3px 6px;border:1px solid current
 ::selection{background:var(--orange);color:var(--ink)}
 input,textarea{caret-color:var(--orange)}
 .signal-explain::before,.signal-showcase::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background-image:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3));background-size:14px 1px,1px 14px,14px 1px,1px 14px,14px 1px,1px 14px,14px 1px,1px 14px;background-position:left 15px top 22px,left 22px top 15px,right 15px top 22px,right 22px top 15px,left 15px bottom 22px,left 22px bottom 15px,right 15px bottom 22px,right 22px bottom 15px;background-repeat:no-repeat}
-/* Hairlines over the four parts of Signal, so they read as a spec. Drawn in the row gap, so nothing moves. */
-.se-framework-item{position:relative}
-.se-framework-item::before{content:"";position:absolute;left:0;right:0;top:-22px;height:1px;background:rgba(255,255,255,.16)}
+/* SIGNAL CARDS. The four parts of Signal as ink cards: a 2x2 grid on laptops; on phones a stack that pins under the
+   nav as you scroll, each card sliding over the last while the one beneath steps back (the script sets the depth). */
+.se-framework-grid{gap:20px}
+.se-framework-item{position:relative;background:#131313;border:1px solid rgba(255,255,255,.09);border-top-color:rgba(255,255,255,.2);border-radius:16px;padding:28px 26px 30px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.se-framework-item:nth-child(2){--i:1}
+.se-framework-item:nth-child(3){--i:2}
+.se-framework-item:nth-child(4){--i:3}
+@media (max-width:640px){
+  .se-framework-grid{display:flex;flex-direction:column;text-align:left}
+  .se-framework-item{position:sticky;top:calc(84px + var(--i,0) * 14px);opacity:1!important;transform:scale(var(--stack-s,1))!important;transform-origin:50% 0;filter:brightness(var(--stack-b,1))}
+}
+/* 3D PULSE. The KF pulse line, extruded in brand orange, turning as it passes through the screen. It sits in the
+   empty space above "Signal is…", clear of the words. The script builds the layers and sets the angle. */
+.se-framework{position:relative}
+.se-pulse3d{position:absolute;left:50%;top:calc(-22.5vh - 50px);width:260px;height:100px;margin-left:-130px;perspective:900px;pointer-events:none}
+.sp3-rot{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(12deg) rotateY(-24deg)}
+.sp3-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sp3-front{filter:drop-shadow(0 0 16px rgba(255,77,0,.45))}
 /* SEAM TEXTURE. The hero's brushed streaks carry into the top of each dark home section, at the hero's scale, and fade
    out before the first words. No specks and no motion. The script matches the size and position the hero uses. */
 .seam-tex{position:absolute;top:0;left:0;right:0;height:100px;z-index:1;pointer-events:none;opacity:.22;background:url("images/texture-streaks.svg") repeat-y;background-size:var(--tex-w,1440px) var(--tex-h,900px);background-position:var(--tex-x,center) var(--tex-y,0px);-webkit-mask-image:linear-gradient(#000 0%,#000 35%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 35%,transparent 100%)}
@@ -693,6 +708,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       <p class="se-claim se-claim-1">Signal is the angle only you see.</p>
       <p class="se-claim se-claim-2 reveal">What makes your brand impossible to confuse with anyone else.</p>
       <div class="se-framework">
+        <div class="se-pulse3d" aria-hidden="true"><div class="sp3-rot"></div></div>
         <p class="se-framework-label">Signal is&hellip;</p>
         <div class="se-framework-grid">
           <div class="se-framework-item">
@@ -1905,6 +1921,70 @@ go('home');
   size();
   if ('ResizeObserver' in window) new ResizeObserver(size).observe(hero);
   else window.addEventListener('resize', size);
+})();
+
+// Signal cards (phones): as the next card slides over a pinned one, the pinned card steps back a little and dims.
+// Scroll-linked only; with reduced motion the cards still pin but don't step back.
+(function () {
+  const grid = document.querySelector('.se-framework-grid');
+  if (!grid) return;
+  const cards = Array.from(grid.querySelectorAll('.se-framework-item'));
+  const phone = matchMedia('(max-width:640px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let ticking = false;
+  function update() {
+    ticking = false;
+    if (!phone.matches || still.matches) {
+      cards.forEach((c) => { c.style.removeProperty('--stack-s'); c.style.removeProperty('--stack-b'); });
+      return;
+    }
+    const g = grid.getBoundingClientRect();
+    if (g.bottom < 0 || g.top > innerHeight) return;
+    cards.forEach((c, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (a.bottom - b.top) / a.height)); // 0 = next card below, 1 = slid over
+      c.style.setProperty('--stack-s', (1 - 0.06 * p).toFixed(4));
+      c.style.setProperty('--stack-b', (1 - 0.4 * p).toFixed(4));
+    });
+  }
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  if (phone.addEventListener) phone.addEventListener('change', queue);
+  update();
+})();
+
+// 3D pulse: the KF pulse line built from stacked layers (dark orange at the back, brand orange at the front),
+// turned by the scroll position as it passes through the screen. Held at a fixed angle with reduced motion.
+(function () {
+  const host = document.querySelector('.se-pulse3d');
+  if (!host) return;
+  const rot = host.querySelector('.sp3-rot');
+  const N = 12;
+  let html = '';
+  for (let i = 0; i < N; i++) {
+    const t = i / (N - 1);
+    const front = i === N - 1;
+    const colour = front ? 'var(--orange)' : `rgb(${Math.round(110 + 114 * t)},${Math.round(30 + 37 * t)},0)`;
+    html += `<svg class="sp3-l${front ? ' sp3-front' : ''}" viewBox="0 0 26 10" fill="none" style="transform:translateZ(${(i * 2).toFixed(1)}px)">` +
+      `<path d="M0 5H6L8 1L11 9L13 5H26" stroke="${colour}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+  rot.innerHTML = html;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let ticking = false;
+  function update() {
+    ticking = false;
+    if (still.matches) { rot.style.transform = 'rotateX(12deg) rotateY(-24deg)'; return; }
+    const r = host.getBoundingClientRect(), vh = innerHeight;
+    if (r.bottom < -200 || r.top > vh + 200) return;
+    const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height))); // 0 entering at the bottom, 1 leaving at the top
+    rot.style.transform = `rotateX(${(22 - 16 * p).toFixed(2)}deg) rotateY(${(-48 + 96 * p).toFixed(2)}deg)`;
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
 </script>
 </body>
