@@ -101,9 +101,11 @@ footer{position:relative;background:var(--ink);padding:92px 0 64px;margin-top:0;
 
 /* HERO */
 #hero{position:relative;min-height:100vh;overflow:hidden;background:radial-gradient(900px circle at 10% 20%,rgba(255,255,255,.16),transparent 60%),radial-gradient(1000px circle at 92% 85%,rgba(0,0,0,.14),transparent 55%),linear-gradient(180deg,#FFFFFF 0%,#FF8A55 7%,var(--orange) 16%)}
-.hero-pattern{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;mix-blend-mode:soft-light;will-change:filter}
-.hp-m{opacity:0;transform:translateY(6px) scale(.35);transform-box:fill-box;transform-origin:50% 50%;stroke-dasharray:1 1;stroke-dashoffset:1;transition:opacity .4s ease-out,transform .85s cubic-bezier(.25,1.3,.45,1),stroke-dashoffset .8s cubic-bezier(.5,0,.25,1)}
-#hero.hb3-in .hp-m{opacity:1;transform:none;stroke-dashoffset:0;transition-delay:var(--d,0s)}
+.hero-pattern{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:soft-light;will-change:filter}
+/* Brushed texture in the Signal palette: the streaks are fixed and scale to cover the hero; the dust specks drift down on a 360px tile, so the loop is seamless. */
+.hero-streaks{position:absolute;inset:0;background:url("images/texture-streaks.svg") center/cover no-repeat}
+.hero-specks{position:absolute;inset:-360px 0;background:url("images/texture-specks.svg") 0 0/360px 360px repeat;will-change:transform;animation:specksDrift 50s linear infinite}
+@keyframes specksDrift{from{transform:translateY(-360px)}to{transform:translateY(0)}}
 .hero-spotlight{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s ease;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),rgba(255,255,255,0) 70%)}
 #hero.spot-on .hero-spotlight{opacity:1}
 .hb3-scatter{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:safe center;align-items:center;text-align:center;padding:100px 6% 60px}
@@ -291,7 +293,7 @@ h2.serif em{font-style:italic}
 .tile-cta svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
 .tile-cta .tile-overlay{inset:6px}
 
-@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}.tile svg{transition:none}.hb-signup-btn::before{animation:none}.nav-links button.nav-signal::before{animation:none;left:-60%}.ss-dot::after{animation:none;opacity:0}.se-impact-dot{animation:none}.se-impact.flash-now .se-impact-flash,.se-impact.flash-now .se-impact-ring{animation:none;opacity:0}.se-claim-1{transition:opacity .3s}.se-impact.fired~.se-claim-1{animation:none;opacity:1;transform:none;filter:none}.hero-spotlight{display:none}.sayhi{transition:background .2s,color .2s!important;transform:none!important}.sayhi::before,.nav-signal::before{animation:none;left:-60%}.sayhi.sayhi-pulse::after,.nav-signal.sayhi-pulse::after{animation:none;opacity:0}.hb3-w,.hb-signup-btn.hb3-cta{opacity:1!important;transform:none!important;transition:none!important}.hp-m{opacity:1!important;transform:none!important;stroke-dashoffset:0!important;transition:none!important}.kf-badge{transition:none!important}.kf-badge.kf-in{opacity:1!important;transform:scale(1)!important}.kf-circle{transition:none!important}.kf-label{transition:none!important}.kf-ping{display:none!important}.hb3-shine{animation:none!important;background-position:35% 50%!important;transform:none!important}.kf-sparkle{animation:none!important;opacity:0!important}.se-framework-item{opacity:1!important;transform:none!important}.hero-pattern,.ab-ticker,.se-impact,.ss-dot{filter:none!important}.ab-label,.ab-statement,.ab-col,.ab-cta{opacity:1!important;transform:none!important}.ab-track{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}.tile svg{transition:none}.hb-signup-btn::before{animation:none}.nav-links button.nav-signal::before{animation:none;left:-60%}.ss-dot::after{animation:none;opacity:0}.se-impact-dot{animation:none}.se-impact.flash-now .se-impact-flash,.se-impact.flash-now .se-impact-ring{animation:none;opacity:0}.se-claim-1{transition:opacity .3s}.se-impact.fired~.se-claim-1{animation:none;opacity:1;transform:none;filter:none}.hero-spotlight{display:none}.sayhi{transition:background .2s,color .2s!important;transform:none!important}.sayhi::before,.nav-signal::before{animation:none;left:-60%}.sayhi.sayhi-pulse::after,.nav-signal.sayhi-pulse::after{animation:none;opacity:0}.hb3-w,.hb-signup-btn.hb3-cta{opacity:1!important;transform:none!important;transition:none!important}.hero-specks{animation:none!important}.kf-badge{transition:none!important}.kf-badge.kf-in{opacity:1!important;transform:scale(1)!important}.kf-circle{transition:none!important}.kf-label{transition:none!important}.kf-ping{display:none!important}.hb3-shine{animation:none!important;background-position:35% 50%!important;transform:none!important}.kf-sparkle{animation:none!important;opacity:0!important}.se-framework-item{opacity:1!important;transform:none!important}.hero-pattern,.ab-ticker,.se-impact,.ss-dot{filter:none!important}.ab-label,.ab-statement,.ab-col,.ab-cta{opacity:1!important;transform:none!important}.ab-track{animation:none!important}}
 
 /* CASE HERO TEMPLATE (IMA-style) */
 .case-hero2{position:relative;min-height:74vh;margin-top:-64px;display:flex;align-items:flex-end;background:#0A0A0A;overflow:hidden}
@@ -567,7 +569,6 @@ h2.case-h2 em{font-style:italic}
    group sits at the top, and the bottom group ("They show… Signal." and the button) sits at the bottom. The glow is
    sized for the phone and the silver line's shadow is scaled to its size. Laptops and tablets are unchanged. */
 @media (max-width:640px) and (max-aspect-ratio:1/1){
-  .hero-pattern{display:none}
   #hero{min-height:100vh;min-height:100svh}
   .hb3-scatter{min-height:100vh;min-height:100svh;justify-content:space-between;padding:clamp(72px,11vh,110px) 24px clamp(88px,12vh,130px)}
   .hb3-a{font-size:min(8vw,4.4vh)}
@@ -623,26 +624,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
 <div id="p-home" class="page">
 
   <section id="hero">
-    <svg class="hero-pattern" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <path id="pulseMark" pathLength="1" d="M0 30 H24 C27 30 28.5 21 30 12 C31.5 21 33 41 36.5 49 C38 41 39.5 34 46 30 H70" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      </defs>
-      <!-- Each mark's --d delay follows its height on screen, so the marks pop in
-           as one wave running down the hero alongside the headline lines. -->
-      <g transform="translate(560,8) scale(1.6)" opacity=".4"><use class="hp-m" href="#pulseMark" style="--d:.02s"/></g>
-      <g transform="translate(830,12) scale(1.5) rotate(-1)" opacity=".4"><use class="hp-m" href="#pulseMark" style="--d:.06s"/></g>
-      <g transform="translate(40,55) scale(1.7)" opacity=".45"><use class="hp-m" href="#pulseMark" style="--d:.1s"/></g>
-      <g transform="translate(1330,60) scale(1.6) rotate(-1)" opacity=".45"><use class="hp-m" href="#pulseMark" style="--d:.14s"/></g>
-      <g transform="translate(-20,185) scale(4) rotate(2)" opacity=".5"><use class="hp-m" href="#pulseMark" style="--d:.2s"/></g>
-      <g transform="translate(1160,175) scale(4) rotate(-2)" opacity=".5"><use class="hp-m" href="#pulseMark" style="--d:.25s"/></g>
-      <g transform="translate(70,440) scale(2.4) rotate(-2)" opacity=".45"><use class="hp-m" href="#pulseMark" style="--d:.38s"/></g>
-      <g transform="translate(1215,450) scale(2.4) rotate(2)" opacity=".45"><use class="hp-m" href="#pulseMark" style="--d:.43s"/></g>
-      <g transform="translate(1090,592) scale(2.8) rotate(-3)" opacity=".5"><use class="hp-m" href="#pulseMark" style="--d:.54s"/></g>
-      <g transform="translate(-40,610) scale(3.4) rotate(3)" opacity=".5"><use class="hp-m" href="#pulseMark" style="--d:.58s"/></g>
-      <g transform="translate(440,815) scale(2.2) rotate(1)" opacity=".4"><use class="hp-m" href="#pulseMark" style="--d:.72s"/></g>
-      <g transform="translate(130,835) scale(2) rotate(-1)" opacity=".4"><use class="hp-m" href="#pulseMark" style="--d:.76s"/></g>
-      <g transform="translate(640,828) scale(1.7) rotate(-1)" opacity=".4"><use class="hp-m" href="#pulseMark" style="--d:.8s"/></g>
-    </svg>
+    <div class="hero-pattern" aria-hidden="true"><div class="hero-streaks"></div><div class="hero-specks"></div></div>
     <div class="hero-spotlight"></div>
     <div class="hb3-scatter">
       <h1 class="hb3-w hb3-a"><span class="hb3-shine">Wanna stand out?<span class="kf-sparkle kf-sparkle-1" aria-hidden="true"></span><span class="kf-sparkle kf-sparkle-2" aria-hidden="true"></span><span class="kf-sparkle kf-sparkle-3" aria-hidden="true"></span></span></h1>
