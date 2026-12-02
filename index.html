@@ -618,6 +618,10 @@ input,textarea{caret-color:var(--orange)}
 /* Hairlines over the four parts of Signal, so they read as a spec. Drawn in the row gap, so nothing moves. */
 .se-framework-item{position:relative}
 .se-framework-item::before{content:"";position:absolute;left:0;right:0;top:-22px;height:1px;background:rgba(255,255,255,.16)}
+/* SEAM TEXTURE. The hero's brushed streaks carry into the top of each dark home section, at the hero's scale, and fade
+   out before the first words. No specks and no motion. The script matches the size and position the hero uses. */
+.seam-tex{position:absolute;top:0;left:0;right:0;height:100px;z-index:1;pointer-events:none;opacity:.22;background:url("images/texture-streaks.svg") repeat-y;background-size:var(--tex-w,1440px) var(--tex-h,900px);background-position:var(--tex-x,center) var(--tex-y,0px);-webkit-mask-image:linear-gradient(#000 0%,#000 35%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 35%,transparent 100%)}
+footer .seam-tex{height:72px}
 </style>
 
 <!-- Analytics (GA4) -->
@@ -677,6 +681,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
 
   <section class="signal-explain" id="signal-explain">
     <div class="seam seam-orange"></div>
+    <div class="seam-tex" aria-hidden="true"></div>
     <div class="wrap se-wrap reveal">
       <p class="se-kicker">What is Signal?</p>
       <div class="se-impact" aria-hidden="true">
@@ -730,6 +735,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       </g>
     </svg>
     <div class="paint-texture" aria-hidden="true"></div>
+    <div class="seam-tex" aria-hidden="true"></div>
     <div class="wrap ss-solo">
       <p class="ss-kicker"><span class="ss-dot"></span>Signal</p>
       <h2 class="ss-title">SIGNAL</h2>
@@ -777,6 +783,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
   </section>
 
   <footer id="contact" class="scroll-target">
+    <div class="seam-tex" aria-hidden="true"></div>
     <div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta f-cta-script">Every Brand has a Signal.</h2><p class="f-cta-sub">Most just haven't found it yet.</p><button class="sayhi sayhi-orange f-audit-btn" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div>
   </footer>
 </div>
@@ -1878,6 +1885,26 @@ go('home');
       heroRing(r.left + r.width / 2, r.top + r.height / 2);
     }, 1700);
   }
+})();
+
+// Seam texture: size and place the streaks exactly as the hero draws them (background-size: cover), so the bands
+// below carry the same strokes at the same scale. The image repeats down from the hero's tile.
+(function () {
+  const hero = document.getElementById('hero');
+  if (!hero) return;
+  const root = document.documentElement.style;
+  function size() {
+    const w = hero.offsetWidth, h = hero.offsetHeight;
+    if (!w || !h) return;
+    const s = Math.max(w / 1600, h / 1000);
+    root.setProperty('--tex-w', 1600 * s + 'px');
+    root.setProperty('--tex-h', 1000 * s + 'px');
+    root.setProperty('--tex-x', (w - 1600 * s) / 2 + 'px');
+    root.setProperty('--tex-y', (h - 1000 * s) / 2 - h + 'px');
+  }
+  size();
+  if ('ResizeObserver' in window) new ResizeObserver(size).observe(hero);
+  else window.addEventListener('resize', size);
 })();
 </script>
 </body>
