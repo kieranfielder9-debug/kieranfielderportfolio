@@ -579,6 +579,34 @@ h2.case-h2 em{font-style:italic}
   .hero-spotlight{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
   .hb3-shine{text-shadow:.5px .5px 0 rgba(224,224,224,.7),1px 1px 0 rgba(206,206,206,.6),1.5px 1.5px 0 rgba(188,188,188,.5),2px 2px 0 rgba(170,170,170,.4),2.5px 3px 5px rgba(255,255,255,.5)}
 }
+/* TECH-NATIVE EXTRAS. Quiet until someone reaches for them, and only brand colours and type. */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;z-index:130;pointer-events:none}
+.grid-overlay{position:fixed;inset:0;z-index:110;pointer-events:none;display:none}
+body.grid-on .grid-overlay{display:block}
+.grid-cols{height:100%;max-width:1200px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:repeat(12,1fr)}
+.grid-cols span{border-left:1px solid rgba(255,77,0,.24)}
+.grid-cols span:last-child{border-right:1px solid rgba(255,77,0,.24)}
+.coords{position:fixed;left:24px;bottom:24px;z-index:111;display:none;padding:8px 12px;border-radius:999px;background:var(--ink);color:#fff;font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.12em;font-variant-numeric:tabular-nums;pointer-events:none}
+body.grid-on .coords{display:block}
+.cmdk{position:fixed;inset:0;z-index:140;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(10,10,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cmdk[hidden]{display:none}
+.cmdk-box{width:min(560px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.cmdk-field{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.cmdk-prompt{font:800 20px/1 'Poppins',sans-serif;color:var(--orange)}
+.cmdk-input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font:500 18px/1.3 'DM Sans',sans-serif}
+.cmdk-input::placeholder{color:rgba(255,255,255,.45)}
+.cmdk-list{list-style:none;margin:0;padding:8px;overflow:auto}
+.cmdk-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:9px;font:600 16px/1.3 'DM Sans',sans-serif;color:#fff;cursor:pointer}
+.cmdk-item[aria-selected="true"]{background:var(--orange);color:var(--ink)}
+.cmdk-item kbd,.cmdk-go{font:700 12px/1 'DM Sans',sans-serif;opacity:.7}
+.cmdk-empty{padding:14px 12px;color:rgba(255,255,255,.6);font:500 15px/1.4 'DM Sans',sans-serif}
+.cmdk-foot{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;border-top:1px solid rgba(255,255,255,.1);font:500 12px/1.2 'DM Sans',sans-serif;color:rgba(255,255,255,.6)}
+kbd{display:inline-block;min-width:22px;padding:3px 6px;border:1px solid currentColor;border-radius:5px;text-align:center}
+.footer-keys{font:500 12px/1.4 'DM Sans',sans-serif;color:#8E8E8E;margin:6px 0 0}
+@media (hover:none),(pointer:coarse){.footer-keys,.coords,.grid-overlay{display:none!important}}
+.case-row-media::after,.svc-media::after{content:"";position:absolute;inset:14px;pointer-events:none;opacity:0;transition:opacity .3s ease;background:linear-gradient(var(--orange),var(--orange)) 0 0/18px 2px no-repeat,linear-gradient(var(--orange),var(--orange)) 0 0/2px 18px no-repeat,linear-gradient(var(--orange),var(--orange)) 100% 0/18px 2px no-repeat,linear-gradient(var(--orange),var(--orange)) 100% 0/2px 18px no-repeat,linear-gradient(var(--orange),var(--orange)) 0 100%/18px 2px no-repeat,linear-gradient(var(--orange),var(--orange)) 0 100%/2px 18px no-repeat,linear-gradient(var(--orange),var(--orange)) 100% 100%/18px 2px no-repeat,linear-gradient(var(--orange),var(--orange)) 100% 100%/2px 18px no-repeat}
+.case-row:hover .case-row-media::after,.svc:hover .svc-media::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.case-row-media::after,.svc-media::after{transition:none}}
 </style>
 
 <!-- Analytics (GA4) -->
@@ -738,7 +766,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
   </section>
 
   <footer id="contact" class="scroll-target">
-    <div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta f-cta-script">Every Brand has a Signal.</h2><p class="f-cta-sub">Most just haven't found it yet.</p><button class="sayhi sayhi-orange f-audit-btn" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p></div></div></div>
+    <div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta f-cta-script">Every Brand has a Signal.</h2><p class="f-cta-sub">Most just haven't found it yet.</p><button class="sayhi sayhi-orange f-audit-btn" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div>
   </footer>
 </div>
 
@@ -769,7 +797,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
     </a>
     </div>
   </div></section>
-  <footer><div class="seam seam-black"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p></div></div></div></footer>
+  <footer><div class="seam seam-black"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
 <!-- SERVICES PAGE -->
@@ -817,7 +845,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       </div>
     </div>
   </section>
-  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p></div></div></div></footer>
+  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
 <!-- BLOG PAGE -->
@@ -829,7 +857,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       <h2>—</h2>
     </div>
   </div></section>
-  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p></div></div></div></footer>
+  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
 <!-- SAY HI PAGE -->
@@ -842,7 +870,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       <button class="sayhi" onclick="go('read')">Receive Signal</button>
     </div>
   </div></section>
-  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p></div></div></div></footer>
+  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
 <!-- BLOG POST TEMPLATE (sample post) -->
@@ -859,7 +887,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
     <div class="post-cta"><p>Enjoyed this? The newsletter is this, weekly.</p><button class="sayhi" onclick="go('read')">Get the newsletter</button></div>
   </article>
   <div class="next-strip"><div class="wrap"><div class="next-inner"><div><div class="next-label">Back to</div><div class="next-title-txt">The Blog</div></div><button class="next-arrow" onclick="go('blog')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button></div></div></div>
-  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p></div></div></div></footer>
+  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
 <!-- PRIVACY PAGE -->
@@ -876,7 +904,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
     <h2>Questions</h2>
     <p>Email <a class="email-inline" href="mailto:kieranfielder9@gmail.com">kieranfielder9@gmail.com</a> for anything about your data, including a request to have it deleted.</p>
   </article>
-  <footer><div class="wrap"><div class="footer-flex"><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p></div></div></div></footer>
+  <footer><div class="wrap"><div class="footer-flex"><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
 <!-- READ PAGE -->
@@ -896,7 +924,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       <p class="nl-note" style="max-width:560px;margin:16px auto 0">One email every week. Unsubscribe at any point if you don't get value.</p>
     </div>
   </section>
-  <footer><div class="wrap"><div class="footer-flex"><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p></div></div></div></footer>
+  <footer><div class="wrap"><div class="footer-flex"><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
 <!-- CASE 2: Pulse Financials -->
@@ -938,7 +966,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
     </div>
   </div><aside class="case-sidebar"><div class="sidebar-block sidebar-cta"><div class="sidebar-label">Interested?</div><p class="sb-copy">If your product deserves an email like this, tell me about it.</p><button class="sayhi" onclick="go('sayhi')">Signal Audit</button></div></aside></div></div></div>
   <div class="next-strip"><div class="wrap"><div class="next-inner"><div><div class="next-label">Back to</div><div class="next-title-txt">The Work</div></div><button class="next-arrow" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button></div></div></div>
-  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p></div></div></div></footer>
+  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
 <!-- CASE 3: Hyundai IONIQ 5 N -->
@@ -1009,7 +1037,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
     </div>
   </div><aside class="case-sidebar"><div class="sidebar-block sidebar-cta"><div class="sidebar-label">Interested?</div><p class="sb-copy">If your product deserves copy like this, tell me about it.</p><button class="sayhi" onclick="go('sayhi')">Signal Audit</button></div></aside></div></div></div>
   <div class="next-strip"><div class="wrap"><div class="next-inner"><div><div class="next-label">Back to</div><div class="next-title-txt">The Work</div></div><button class="next-arrow" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button></div></div></div>
-  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p></div></div></div></footer>
+  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
 <!-- CASE 5: Vault Google Ad -->
@@ -1059,7 +1087,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
     </div>
   </div><aside class="case-sidebar"><div class="sidebar-block sidebar-cta"><div class="sidebar-label">Interested?</div><p class="sb-copy">If your product deserves an ad like this, tell me about it.</p><button class="sayhi" onclick="go('sayhi')">Signal Audit</button></div></aside></div></div></div>
   <div class="next-strip"><div class="wrap"><div class="next-inner"><div><div class="next-label">Back to</div><div class="next-title-txt">The Work</div></div><button class="next-arrow" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button></div></div></div>
-  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p></div></div></div></footer>
+  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -1599,6 +1627,144 @@ function toggleCollapsible(btn) {
 }
 
 go('home');
+
+// ── Tech-native extras. Quiet until someone reaches for them: a quick-jump palette (/ or Ctrl K), a grid with live
+// coordinates (G), a reading-progress line, and a note for anyone who opens the console.
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const typing = (el) => !!(el && el.closest && el.closest('input, textarea, select, [contenteditable="true"]'));
+
+  // Reading progress
+  const progress = document.createElement('div');
+  progress.className = 'scroll-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progress);
+  let progressQueued = false;
+  const paintProgress = () => {
+    progressQueued = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+  };
+  window.addEventListener('scroll', () => { if (!progressQueued) { progressQueued = true; requestAnimationFrame(paintProgress); } }, { passive: true });
+  paintProgress();
+
+  // Grid and coordinates
+  const grid = document.createElement('div');
+  grid.className = 'grid-overlay';
+  grid.setAttribute('aria-hidden', 'true');
+  grid.innerHTML = '<div class="grid-cols">' + '<span></span>'.repeat(12) + '</div>';
+  const readout = document.createElement('div');
+  readout.className = 'coords';
+  readout.setAttribute('aria-hidden', 'true');
+  document.body.append(grid, readout);
+  const setGrid = (on) => document.body.classList.toggle('grid-on', on);
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'mouse') readout.textContent = 'x ' + Math.round(e.clientX) + ' · y ' + Math.round(e.clientY);
+  }, { passive: true });
+
+  // Quick jump
+  const ITEMS = [
+    { label: 'Home', keys: 'start main landing', run: () => go('home') },
+    { label: 'About Kieran', keys: 'bio who brand copywriter', run: () => go('home', 'about') },
+    { label: 'What is Signal', keys: 'framework positioning psychology creative growth', run: () => go('home', 'signal-explain') },
+    { label: 'The Work', keys: 'portfolio case studies projects', run: () => go('work') },
+    { label: 'Case: Pulse Financials', keys: 'launch email fintech', run: () => go('case-pulse') },
+    { label: 'Case: Hyundai IONIQ 5 N', keys: 'product copy car', run: () => go('case-hyundai') },
+    { label: 'Case: Vault Savings', keys: 'google ad app', run: () => go('case-ad') },
+    { label: 'Services', keys: 'brand strategy product copy content growth', run: () => go('services') },
+    { label: 'Blog', keys: 'writing posts articles copy', run: () => go('blog') },
+    { label: 'Signal newsletter', keys: 'subscribe email weekly receive', run: () => go('read') },
+    { label: 'Signal Audit', keys: 'audit diagnostic score test', run: () => go('sayhi') },
+    { label: 'Privacy', keys: 'data legal analytics cookies', run: () => go('privacy') },
+    { label: 'Toggle grid', keys: 'grid layout columns guides', hint: 'G', run: () => setGrid(!document.body.classList.contains('grid-on')) },
+    { label: 'Back to top', keys: 'top start', run: () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }) },
+  ];
+  const pal = document.createElement('div');
+  pal.className = 'cmdk';
+  pal.hidden = true;
+  pal.innerHTML = '<div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Quick jump">' +
+    '<div class="cmdk-field"><span class="cmdk-prompt" aria-hidden="true">&gt;</span>' +
+    '<input class="cmdk-input" id="cmdk-input" type="text" placeholder="Jump to a page…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list"></div>' +
+    '<ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Pages"></ul>' +
+    '<div class="cmdk-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div></div>';
+  document.body.appendChild(pal);
+  const input = pal.querySelector('#cmdk-input');
+  const list = pal.querySelector('#cmdk-list');
+  let shown = ITEMS, active = 0, returnFocus = null;
+  const rowId = (i) => 'cmdk-o' + i;
+  const paint = () => {
+    list.querySelectorAll('.cmdk-item').forEach((el, i) => el.setAttribute('aria-selected', String(i === active)));
+    if (shown.length) input.setAttribute('aria-activedescendant', rowId(active));
+  };
+  const renderList = (q) => {
+    const s = q.trim().toLowerCase();
+    // Rank whole-word matches first, so "work" finds The Work before anything that merely contains it.
+    const rank = (it) => {
+      if (!s) return 1;
+      const label = it.label.toLowerCase(), words = label.split(/\s+/);
+      if (label.startsWith(s)) return 4;
+      if (words.some((w) => w.startsWith(s))) return 3;
+      if (label.includes(s)) return 2;
+      if (it.keys.toLowerCase().split(/\s+/).some((w) => w.startsWith(s))) return 1;
+      return 0;
+    };
+    shown = ITEMS.map((it, i) => ({ it, r: rank(it), i })).filter((x) => x.r > 0).sort((a, b) => b.r - a.r || a.i - b.i).map((x) => x.it);
+    active = 0;
+    list.innerHTML = shown.length
+      ? shown.map((it, i) => '<li class="cmdk-item" role="option" id="' + rowId(i) + '" data-i="' + i + '"><span>' + it.label + '</span>' + (it.hint ? '<kbd>' + it.hint + '</kbd>' : '<span class="cmdk-go" aria-hidden="true">↵</span>') + '</li>').join('')
+      : '<li class="cmdk-empty">Nothing matches. Try "work" or "audit".</li>';
+    input.removeAttribute('aria-activedescendant');
+    paint();
+  };
+  const open = () => {
+    returnFocus = document.activeElement;
+    pal.hidden = false;
+    input.value = '';
+    renderList('');
+    input.focus();
+  };
+  const close = () => {
+    if (pal.hidden) return;
+    input.blur();
+    pal.hidden = true;
+    if (returnFocus && returnFocus.focus) returnFocus.focus({ preventScroll: true });
+  };
+  const run = (i) => {
+    const it = shown[i];
+    if (!it) return;
+    close();
+    it.run();
+  };
+  const move = (d) => {
+    if (!shown.length) return;
+    active = (active + d + shown.length) % shown.length;
+    paint();
+    const el = list.querySelector('#' + rowId(active));
+    if (el) el.scrollIntoView({ block: 'nearest' });
+  };
+  input.addEventListener('input', () => renderList(input.value));
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') { e.preventDefault(); run(active); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'Tab') { e.preventDefault(); }
+  });
+  list.addEventListener('click', (e) => { const row = e.target.closest('.cmdk-item'); if (row) run(+row.dataset.i); });
+  list.addEventListener('pointermove', (e) => { const row = e.target.closest('.cmdk-item'); if (row && +row.dataset.i !== active) { active = +row.dataset.i; paint(); } });
+  pal.addEventListener('click', (e) => { if (e.target === pal) close(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (pal.hidden) open(); else close(); return; }
+    if (typing(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === '/') { e.preventDefault(); open(); }
+    else if (e.key.toLowerCase() === 'g') { setGrid(!document.body.classList.contains('grid-on')); }
+  });
+
+  console.log('%cHello, fellow tinkerer.', 'font:700 16px DM Sans,sans-serif;color:#FF4D00');
+  console.log('This site is one hand-built HTML file: no framework, no build step. Press / to jump around, or G for the grid.');
+})();
 </script>
 </body>
 </html>
