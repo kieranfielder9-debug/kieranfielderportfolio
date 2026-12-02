@@ -614,8 +614,20 @@ kbd{display:inline-block;min-width:22px;padding:3px 6px;border:1px solid current
 /* TECH-NATIVE DETAILS. Typography and craft, there for anyone who looks, on laptop and phone. */
 ::selection{background:var(--orange);color:var(--ink)}
 input,textarea{caret-color:var(--orange)}
-.footer-colophon{font:500 12px/1.5 'DM Sans',sans-serif;color:#8E8E8E;margin:4px 0 0}
+.footer-colophon{font:500 12px/1.5 'DM Sans',sans-serif;color:#8E8E8E;margin:4px 0 0;font-variant-numeric:tabular-nums}
 .signal-explain::before,.signal-showcase::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background-image:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3));background-size:14px 1px,1px 14px,14px 1px,1px 14px,14px 1px,1px 14px,14px 1px,1px 14px;background-position:left 15px top 22px,left 22px top 15px,right 15px top 22px,right 22px top 15px,left 15px bottom 22px,left 22px bottom 15px,right 15px bottom 22px,right 22px bottom 15px;background-repeat:no-repeat}
+/* SECTION INDEX. A number and a hairline at the top of each home section, like the running head of a spec sheet. */
+.sec-index{--si-strong:rgba(255,255,255,.85);--si-soft:rgba(255,255,255,.45);--si-rule:rgba(255,255,255,.16);position:absolute;top:44px;left:0;right:0;z-index:2;max-width:var(--max);margin:0 auto;padding:0 48px;display:flex;align-items:center;gap:16px;font:700 11px/1 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--si-soft);pointer-events:none}
+.sec-num{color:var(--si-strong);white-space:nowrap}
+.sec-of{color:var(--si-soft)}
+.sec-rule{flex:1;height:1px;background:var(--si-rule)}
+.ab-body{position:relative}
+.ab-body .sec-index{--si-strong:rgba(10,10,10,.85);--si-soft:rgba(10,10,10,.5);--si-rule:rgba(10,10,10,.16);max-width:none;padding:0 7vw}
+@media(max-width:1024px){.sec-index{padding:0 24px}}
+@media(max-width:700px){.ab-body .sec-index{top:30px;padding:0 24px}}
+/* Hairlines over the four parts of Signal, so they read as a spec. Drawn in the row gap, so nothing moves. */
+.se-framework-item{position:relative}
+.se-framework-item::before{content:"";position:absolute;left:0;right:0;top:-22px;height:1px;background:rgba(255,255,255,.16)}
 </style>
 
 <!-- Analytics (GA4) -->
@@ -675,6 +687,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
 
   <section class="signal-explain" id="signal-explain">
     <div class="seam seam-orange"></div>
+    <div class="sec-index" aria-hidden="true"><span class="sec-num">01<span class="sec-of"> / 04</span></span><span class="sec-rule"></span><span class="sec-name">Signal</span></div>
     <div class="wrap se-wrap reveal">
       <p class="se-kicker">What is Signal?</p>
       <div class="se-impact" aria-hidden="true">
@@ -728,6 +741,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       </g>
     </svg>
     <div class="paint-texture" aria-hidden="true"></div>
+    <div class="sec-index" aria-hidden="true"><span class="sec-num">02<span class="sec-of"> / 04</span></span><span class="sec-rule"></span><span class="sec-name">Newsletter</span></div>
     <div class="wrap ss-solo">
       <p class="ss-kicker"><span class="ss-dot"></span>Signal</p>
       <h2 class="ss-title">SIGNAL</h2>
@@ -758,6 +772,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       </div>
     </div>
     <div class="ab-body">
+      <div class="sec-index" aria-hidden="true"><span class="sec-num">03<span class="sec-of"> / 04</span></span><span class="sec-rule"></span><span class="sec-name">Profile</span></div>
       <p class="ab-label">About &mdash; I'm Kieran, a brand copywriter</p>
       <h2 class="ab-statement">I find what makes you different, then turn it into <em class="ab-hl"><span>a&nbsp;brand people actually remember.</span></em></h2>
       <div class="ab-cols">
@@ -775,6 +790,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
   </section>
 
   <footer id="contact" class="scroll-target">
+    <div class="sec-index" aria-hidden="true"><span class="sec-num">04<span class="sec-of"> / 04</span></span><span class="sec-rule"></span><span class="sec-name">Contact</span></div>
     <div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta f-cta-script">Every Brand has a Signal.</h2><p class="f-cta-sub">Most just haven't found it yet.</p><button class="sayhi sayhi-orange f-audit-btn" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p><p class="footer-colophon">Set in Poppins and DM Sans. No framework: hand-written HTML, CSS and JavaScript.<span class="colo-updated"></span></p></div></div></div>
   </footer>
 </div>
@@ -1883,8 +1899,27 @@ go('home');
 (function () {
   const d = new Date(document.lastModified);
   if (isNaN(d) || d.getFullYear() < 2020 || Date.now() - d.getTime() < 60000) return;
-  const text = ' · Updated ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  // Only the space before the dot may break, so "Updated 2 Dec 2026" stays on one line.
+  const text = (' · Updated ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })).replace(/ (?!·)/g, '\u00A0');
   document.querySelectorAll('.colo-updated').forEach((el) => { el.textContent = text; });
+})();
+
+// Colophon readout: how long this visit took to be ready, measured by the browser itself.
+(function () {
+  function fill() {
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const ms = nav ? nav.domContentLoadedEventEnd : 0;
+    if (!(ms > 0)) return;
+    const text = (' · Ready in ' + (ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toFixed(2) + ' s')).replace(/ (?!·)/g, '\u00A0');
+    document.querySelectorAll('.footer-colophon').forEach((p) => {
+      const s = document.createElement('span');
+      s.className = 'colo-speed';
+      s.textContent = text;
+      p.appendChild(s);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(fill, 0));
+  else setTimeout(fill, 0);
 })();
 </script>
 </body>
