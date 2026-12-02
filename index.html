@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="theme-color" content="#FF4D00" id="theme-color"/>
 <title>Kieran Fielder — Do you want to stand out?</title>
 <meta name="description" content="Kieran Fielder — Creative. Growth. Marketer."/>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="white"/><text x="27" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="%230A0A0A">K</text><text x="73" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="%230A0A0A">F</text><path d="M12 71 H39 M61 71 H88" stroke="%230A0A0A" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M39 71 C44 67 46.5 58 48 48 C50 60 51.5 78 54.5 86 C56.5 79 58.5 73 61 71" stroke="%23FF4D00" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'/>
@@ -607,6 +608,9 @@ kbd{display:inline-block;min-width:22px;padding:3px 6px;border:1px solid current
 .case-row-media::after,.svc-media::after{content:"";position:absolute;inset:14px;pointer-events:none;opacity:0;transition:opacity .3s ease;background:linear-gradient(var(--orange),var(--orange)) 0 0/18px 2px no-repeat,linear-gradient(var(--orange),var(--orange)) 0 0/2px 18px no-repeat,linear-gradient(var(--orange),var(--orange)) 100% 0/18px 2px no-repeat,linear-gradient(var(--orange),var(--orange)) 100% 0/2px 18px no-repeat,linear-gradient(var(--orange),var(--orange)) 0 100%/18px 2px no-repeat,linear-gradient(var(--orange),var(--orange)) 0 100%/2px 18px no-repeat,linear-gradient(var(--orange),var(--orange)) 100% 100%/18px 2px no-repeat,linear-gradient(var(--orange),var(--orange)) 100% 100%/2px 18px no-repeat}
 .case-row:hover .case-row-media::after,.svc:hover .svc-media::after{opacity:1}
 @media (prefers-reduced-motion:reduce){.case-row-media::after,.svc-media::after{transition:none}}
+/* MOBILE SIGNALS. A ring where a phone is tapped, and the browser bar colour (set in the script). */
+.hero-ping{position:absolute;z-index:2;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:2px solid rgba(255,255,255,.85);pointer-events:none;opacity:0;transform:scale(.2);animation:heroPing .9s ease-out forwards}
+@keyframes heroPing{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(3.2)}}
 </style>
 
 <!-- Analytics (GA4) -->
@@ -1320,6 +1324,8 @@ function initHeroTorch() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   hero.classList.add('spot-on');
   let x = 50, y = 40, tx = 50, ty = 40, touching = false, live = true, raf = 0, t0 = 0;
+  let tilt = null;   // [x, y] from the phone's motion sensors, once they are switched on
+  let press = null;  // where a finger went down, to tell a tap from a scroll
   const paint = () => {
     hero.style.setProperty('--mx', x.toFixed(2) + '%');
     hero.style.setProperty('--my', y.toFixed(2) + '%');
@@ -1332,21 +1338,68 @@ function initHeroTorch() {
     raf = 0;
     if (!t0) t0 = now;
     if (!touching) {
-      const s = (now - t0) / 1000;
-      tx = 50 + 30 * Math.sin(2 * Math.PI * s / 10);
-      ty = 40 + 20 * Math.sin(2 * Math.PI * s / 14 + 1.3);
+      if (tilt) {
+        [tx, ty] = tilt;
+      } else {
+        const s = (now - t0) / 1000;
+        tx = 50 + 30 * Math.sin(2 * Math.PI * s / 10);
+        ty = 40 + 20 * Math.sin(2 * Math.PI * s / 14 + 1.3);
+      }
     }
-    const k = touching ? 0.3 : 0.04;
+    const k = touching ? 0.3 : tilt ? 0.08 : 0.04;
     x += (tx - x) * k;
     y += (ty - y) * k;
     paint();
     if (live) raf = requestAnimationFrame(frame);
   }
-  hero.addEventListener('pointerdown', (e) => { touching = true; [tx, ty] = toHero(e); });
+  // A tap sends two rings out from where it landed, like a ping on a radar.
+  const ping = (px, py) => {
+    const r = hero.getBoundingClientRect();
+    for (let i = 0; i < 2; i++) {
+      const ring = document.createElement('span');
+      ring.className = 'hero-ping';
+      ring.style.left = (px - r.left) + 'px';
+      ring.style.top = (py - r.top) + 'px';
+      ring.style.animationDelay = (i * 0.2) + 's';
+      hero.appendChild(ring);
+      ring.addEventListener('animationend', () => ring.remove(), { once: true });
+    }
+  };
+  hero.addEventListener('pointerdown', (e) => {
+    touching = true;
+    [tx, ty] = toHero(e);
+    press = { x: e.clientX, y: e.clientY, t: performance.now(), control: !!e.target.closest('a, button') };
+  });
   hero.addEventListener('pointermove', (e) => { if (touching) [tx, ty] = toHero(e); });
-  const release = () => { touching = false; };
+  const release = (e) => {
+    touching = false;
+    if (press && e && !press.control) {
+      const moved = Math.hypot(e.clientX - press.x, e.clientY - press.y);
+      if (moved < 10 && performance.now() - press.t < 400) ping(e.clientX, e.clientY);
+    }
+    press = null;
+  };
   window.addEventListener('pointerup', release);
-  window.addEventListener('pointercancel', release);
+  window.addEventListener('pointercancel', () => release(null));
+
+  // Tilt: the light follows the way the phone is held. Android switches it on straight away. iPhone asks once,
+  // on a tap, and the drift stays if the answer is no.
+  const onTilt = (e) => {
+    if (e.gamma == null || e.beta == null) return;
+    const clamp = (v) => Math.max(-30, Math.min(30, v));
+    tilt = [50 + clamp(e.gamma) * 1.1, 42 + clamp(e.beta - 60) * 0.6];
+  };
+  const listen = () => window.addEventListener('deviceorientation', onTilt, { passive: true });
+  if (window.DeviceOrientationEvent) {
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      hero.addEventListener('click', () => {
+        DeviceOrientationEvent.requestPermission().then((s) => { if (s === 'granted') listen(); }).catch(() => {});
+      }, { once: true });
+    } else {
+      listen();
+    }
+  }
+
   // Only animate while the hero is on screen.
   new IntersectionObserver(([entry]) => {
     live = entry.isIntersecting;
@@ -1764,6 +1817,41 @@ go('home');
 
   console.log('%cHello, fellow tinkerer.', 'font:700 16px DM Sans,sans-serif;color:#FF4D00');
   console.log('This site is one hand-built HTML file: no framework, no build step. Press / to jump around, or G for the grid.');
+})();
+
+// ── Mobile signals. The browser bar takes the colour of the section being read, the way a native app's chrome
+// does, and the main calls to action give a short tick on phones that support it.
+(function () {
+  const meta = document.getElementById('theme-color');
+  const HOME = [['hero', '#FF4D00'], ['signal-explain', '#0A0A0A'], ['signal-teaser', '#0A0A0A'], ['about', '#FFFFFF'], ['contact', '#0A0A0A']];
+  const PAGE = { work: '#0A0A0A', services: '#FFFFFF', blog: '#FFFFFF', read: '#0A0A0A', sayhi: '#FFFFFF', privacy: '#FFFFFF', 'case-ad': '#0A0A0A', 'case-pulse': '#0A0A0A', 'case-hyundai': '#0A0A0A', 'post-sample': '#FFFFFF' };
+  let current = '';
+  const paintTone = () => {
+    if (!meta) return;
+    const active = document.querySelector('.page.active');
+    let tone = '#0A0A0A';
+    if (active && active.id === 'p-home') {
+      const band = innerHeight * 0.4;
+      for (const [id, c] of HOME) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top <= band && r.bottom > band) { tone = c; break; }
+      }
+    } else if (active) {
+      tone = PAGE[active.id.replace(/^p-/, '')] || tone;
+    }
+    if (tone !== current) { current = tone; meta.setAttribute('content', tone); }
+  };
+  let queued = false;
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; paintTone(); }); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  document.querySelectorAll('.page').forEach((p) => new MutationObserver(queue).observe(p, { attributes: true, attributeFilter: ['class'] }));
+  paintTone();
+
+  if (navigator.vibrate) {
+    document.querySelectorAll('.hb-signup-btn, .nav-signal, .sayhi').forEach((btn) => btn.addEventListener('click', () => navigator.vibrate(12)));
+  }
 })();
 </script>
 </body>
