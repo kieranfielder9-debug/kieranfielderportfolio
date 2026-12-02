@@ -1257,7 +1257,7 @@ initHeroReveal();
 // Cursor-reactive spotlight across the hero. Phones have no cursor, so they get initHeroTorch instead.
 function initHeroSpotlight() {
   const hero = document.getElementById('hero');
-  if (!hero || window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
+  if (!hero || isTouch()) return;
   hero.addEventListener('pointermove', (e) => {
     const r = hero.getBoundingClientRect();
     hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
@@ -1318,9 +1318,28 @@ initHeroFloat();
 
 // Phones have no cursor, so the laptop torch never appears there. This one lights up on its own: it drifts
 // slowly across the hero, jumps to wherever a finger rests, and drifts on from there once the finger lifts.
+// Phones and other touch screens. Some browsers report a touch screen as a mouse, so ask both ways.
+function isTouch() {
+  return navigator.maxTouchPoints > 0 || window.matchMedia('(any-pointer: coarse)').matches;
+}
+// A ring that spreads out from a point in the hero, like a ping on a radar.
+function heroRing(px, py) {
+  const hero = document.getElementById('hero');
+  if (!hero) return;
+  const r = hero.getBoundingClientRect();
+  for (let i = 0; i < 2; i++) {
+    const ring = document.createElement('span');
+    ring.className = 'hero-ping';
+    ring.style.left = (px - r.left) + 'px';
+    ring.style.top = (py - r.top) + 'px';
+    ring.style.animationDelay = (i * 0.2) + 's';
+    hero.appendChild(ring);
+    ring.addEventListener('animationend', () => ring.remove(), { once: true });
+  }
+}
 function initHeroTorch() {
   const hero = document.getElementById('hero');
-  if (!hero || !window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
+  if (!hero || !isTouch()) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   hero.classList.add('spot-on');
   let x = 50, y = 40, tx = 50, ty = 40, touching = false, live = true, raf = 0, t0 = 0;
@@ -1352,19 +1371,8 @@ function initHeroTorch() {
     paint();
     if (live) raf = requestAnimationFrame(frame);
   }
-  // A tap sends two rings out from where it landed, like a ping on a radar.
-  const ping = (px, py) => {
-    const r = hero.getBoundingClientRect();
-    for (let i = 0; i < 2; i++) {
-      const ring = document.createElement('span');
-      ring.className = 'hero-ping';
-      ring.style.left = (px - r.left) + 'px';
-      ring.style.top = (py - r.top) + 'px';
-      ring.style.animationDelay = (i * 0.2) + 's';
-      hero.appendChild(ring);
-      ring.addEventListener('animationend', () => ring.remove(), { once: true });
-    }
-  };
+  // A tap sends two rings out from where it landed.
+  const ping = (px, py) => heroRing(px, py);
   hero.addEventListener('pointerdown', (e) => {
     touching = true;
     [tx, ty] = toHero(e);
@@ -1851,6 +1859,17 @@ go('home');
 
   if (navigator.vibrate) {
     document.querySelectorAll('.hb-signup-btn, .nav-signal, .sayhi').forEach((btn) => btn.addEventListener('click', () => navigator.vibrate(12)));
+  }
+
+  // Once the hero has settled, a ring pulses out of the word "Signal": a quiet cue that the signals are there.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setTimeout(() => {
+      const word = document.querySelector('.hb3-signal');
+      if (!word) return;
+      const r = word.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      heroRing(r.left + r.width / 2, r.top + r.height / 2);
+    }, 1700);
   }
 })();
 </script>
