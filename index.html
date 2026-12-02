@@ -754,6 +754,103 @@ footer .seam-tex{height:72px}
   .nl-hero-copy{font-size:15px;line-height:1.6;margin-bottom:10px}
   .nl-hero-form{margin-top:22px}
 }
+/* LAPTOP HERO. Type is capped by the screen height too, and the bottom is kept clear, so the sign-up bar never
+   crowds the line above it on short laptop screens. */
+@media (min-width:701px){
+  .hb3-scatter{padding-bottom:150px}
+  .hb3-a{font-size:clamp(24px,min(4vw,6.2vh),52px)}
+  .hb3-b,.hb3-c{font-size:clamp(26px,min(4.4vw,6.8vh),58px)}
+  .hb3-d{font-size:clamp(20px,min(3vw,4.6vh),38px)}
+  .hb3-signal{font-size:clamp(52px,min(9vw,14vh),128px)}
+  .hb3-sub{font-size:clamp(15px,min(1.35vw,2.5vh),19px)}
+}
+/* SIGNAL ISSUES on the home page: a featured issue card, then "Start with these." */
+.issues-home{position:relative;background:var(--soft);padding:112px 0 120px}
+.ih-wrap{max-width:780px}
+.ih-card{background:#fff;border:1px solid var(--border);box-shadow:0 6px 0 -1px #fff,0 6px 0 0 var(--border)}
+.ih-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 28px;border-bottom:1px solid var(--border)}
+.ih-mark{font:700 24px/1 'Poppins',sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.ih-mark i{font-style:normal;color:var(--orange)}
+.ih-kind{font:500 14px/1.3 'DM Sans',sans-serif;color:var(--muted)}
+.ih-card-body{padding:26px 28px 30px}
+.ih-meta{display:flex;justify-content:space-between;gap:12px;font:500 14px/1.3 'DM Sans',sans-serif;color:var(--muted);margin:0 0 18px}
+.ih-title{font:700 clamp(30px,4.4vw,46px)/1.06 'Poppins',sans-serif;letter-spacing:-.025em;color:var(--ink);margin:0 0 16px}
+.ih-dek{font:400 clamp(17px,1.6vw,20px)/1.55 'DM Sans',sans-serif;color:var(--muted);margin:0 0 28px}
+.is-pull{border-left:3px solid var(--orange);padding:2px 0 2px 22px;margin:0}
+.is-pull-l{font:600 14px/1.3 'DM Sans',sans-serif;color:var(--muted);margin:0 0 10px}
+.is-pull-l2{margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.is-pull-q{font:500 clamp(22px,2.6vw,28px)/1.3 'Poppins',sans-serif;letter-spacing:-.015em;color:var(--ink);margin:0}
+.is-pull-t{font:500 18px/1.55 'DM Sans',sans-serif;color:var(--ink);margin:0 0 10px}
+.is-pull-m{font:400 16px/1.55 'DM Sans',sans-serif;color:var(--muted);margin:0}
+.ih-read{display:flex;align-items:center;justify-content:space-between;width:100%;padding:22px 28px;border:0;border-top:1px solid var(--border);background:var(--soft);font:600 18px/1 'Poppins',sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.ih-read:hover{background:var(--orange);color:var(--ink)}
+.ih-read span{font-size:22px}
+.ih-audit{margin:40px 0 0;font:400 15px/1.5 'DM Sans',sans-serif;color:var(--muted)}
+.ih-audit button{margin-left:10px;background:none;border:0;border-bottom:1.5px solid var(--ink);padding:0 0 2px;font:500 16px/1.4 'DM Sans',sans-serif;color:var(--ink);cursor:pointer}
+.ih-audit button:hover{color:#D63F00;border-color:#D63F00}
+.ih-start{margin:96px 0 18px;text-align:center;font:700 clamp(34px,5vw,56px)/1.05 'Poppins',sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.ih-all{display:block;margin:0 auto 48px;background:none;border:0;border-bottom:1px solid var(--muted);padding:0 0 12px;font:500 16px/1.3 'DM Sans',sans-serif;color:var(--ink);cursor:pointer}
+.ih-all:hover{color:#D63F00;border-color:#D63F00}
+/* Issue lists (home and the Issues page). */
+.issue-list{border-top:2px solid var(--orange)}
+.il-item{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:30px 0;cursor:pointer;color:inherit}
+.il-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-bottom:14px}
+.il-cat{font:700 13px/1 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#D63F00}
+.il-pill{padding:6px 12px;border-radius:999px;background:rgba(255,77,0,.1);color:#D63F00;font:600 13px/1 'DM Sans',sans-serif}
+.il-sample{font:500 13px/1 'DM Sans',sans-serif;color:var(--muted)}
+.il-title{display:block;font:600 clamp(24px,3vw,34px)/1.15 'Poppins',sans-serif;letter-spacing:-.02em;color:var(--ink);transition:color .2s}
+.il-item:hover .il-title{color:#D63F00}
+.il-dek{display:block;margin-top:12px;font:400 17px/1.55 'DM Sans',sans-serif;color:var(--muted)}
+.il-time{display:block;margin-top:14px;text-align:right;font:500 14px/1 'DM Sans',sans-serif;color:var(--muted)}
+#p-blog .issue-list{margin-top:8px}
+/* Issue reading page. */
+#p-issue{background:#fff}
+.is-wrap{max-width:720px;margin:0 auto;padding:112px 24px 40px;color:var(--body)}
+.is-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:40px;font:500 15px/1.3 'DM Sans',sans-serif;color:var(--muted)}
+.is-back{background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 8px;font:500 16px/1.3 'DM Sans',sans-serif;color:var(--ink);cursor:pointer}
+.is-back:hover{color:#D63F00;border-color:#D63F00}
+.is-cat{margin:0 0 18px;font:700 14px/1 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#D63F00}
+.is-title{margin:0 0 28px;font:700 clamp(40px,7vw,72px)/1.02 'Poppins',sans-serif;letter-spacing:-.035em;color:var(--ink)}
+.is-title em{font-style:italic;font-weight:500}
+.is-meta{display:flex;gap:18px;margin:0 0 22px;font:500 16px/1.3 'DM Sans',sans-serif;color:var(--ink)}
+.is-meta span{color:var(--muted)}
+.is-by{display:flex;align-items:center;gap:14px;margin:0 0 24px}
+.is-avatar{flex-shrink:0;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 16px/1 'Poppins',sans-serif;letter-spacing:.02em}
+.is-avatar svg{width:22px;height:9px;margin-top:3px}
+.is-by b{display:block;font:600 17px/1.3 'DM Sans',sans-serif;color:var(--ink)}
+.is-by small{display:block;font:400 15px/1.4 'DM Sans',sans-serif;color:var(--muted)}
+.is-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.is-pill{padding:13px 22px;border-radius:999px;border:1px solid var(--border);background:#fff;font:500 15px/1 'DM Sans',sans-serif;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.is-pill:hover{border-color:var(--ink)}
+.is-pill-go{background:var(--orange);border-color:var(--orange);color:var(--ink);font-weight:700}
+.is-pill-go:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.is-toc{margin:0 0 36px;border-top:2px solid var(--ink);border-bottom:1px solid var(--border)}
+.is-toc summary{padding:18px 4px;font:600 16px/1.3 'DM Sans',sans-serif;color:var(--ink);cursor:pointer}
+.is-toc ol{list-style:none;margin:0;padding:0 0 18px 18px;border-left:1px solid var(--border)}
+.is-toc ol ol{padding:4px 0 0 18px;border-left:0}
+.is-toc li{margin:0}
+.is-toc a{display:block;padding:9px 0;font:500 16px/1.4 'DM Sans',sans-serif;color:var(--muted);text-decoration:none}
+.is-toc a:hover{color:#D63F00}
+.is-dek{margin:0 0 30px;font:400 clamp(19px,2vw,22px)/1.55 'DM Sans',sans-serif;color:var(--muted)}
+.is-wrap > .is-pull{margin-bottom:12px}
+.is-body p{margin:24px 0 0;font:400 19px/1.8 'DM Sans',sans-serif;color:var(--body)}
+.is-body h2{margin:60px 0 0;font:700 clamp(30px,4.6vw,42px)/1.08 'Poppins',sans-serif;letter-spacing:-.025em;color:var(--ink);scroll-margin-top:90px}
+.is-item{display:flex;align-items:flex-start;gap:18px;margin:44px 0 0;scroll-margin-top:90px}
+.is-n{flex-shrink:0;min-width:34px;font:italic 500 56px/.9 'Poppins',sans-serif;color:var(--orange)}
+.is-item h3{margin:4px 0 0;font:600 clamp(22px,3vw,28px)/1.2 'Poppins',sans-serif;letter-spacing:-.015em;color:var(--ink)}
+.is-body blockquote{margin:32px 0 0;padding:4px 0 4px 22px;border-left:3px solid var(--orange);font:500 clamp(22px,2.8vw,28px)/1.35 'Poppins',sans-serif;color:var(--ink)}
+.is-end{margin:64px 0 0;padding:30px 0 0;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.is-end p{margin:0;font:500 clamp(20px,2.4vw,26px)/1.3 'Poppins',sans-serif;color:var(--ink)}
+@media (max-width:640px){.is-wrap{padding:96px 20px 32px}.is-body p{font-size:18px}.is-n{font-size:46px}.issues-home{padding:88px 0 96px}.ih-card-head,.ih-card-body{padding-left:20px;padding-right:20px}.ih-read{padding:20px}}
+/* "Get this every week." A floating sign-up while reading an issue: above the tab bar on phones, at the bottom on laptops. */
+.is-chip{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(560px,calc(100vw - 28px));z-index:94;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 24px;background:var(--ink);color:#fff;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.3);animation:tbIn .28s cubic-bezier(.2,.9,.3,1.1)}
+.is-chip[hidden]{display:none}
+.is-chip p{flex:1;margin:0;font:500 17px/1.2 'DM Sans',sans-serif}
+.is-chip em{font:italic 500 18px/1 'Poppins',sans-serif}
+.is-chip-go{height:46px;padding:0 20px;border:0;border-radius:16px;background:var(--orange);color:var(--ink);font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.is-chip-x{width:36px;height:46px;display:grid;place-items:center;border:0;background:none;color:rgba(255,255,255,.6);cursor:pointer}
+.is-chip-x svg{width:18px;height:18px}
+@media (max-width:700px){.is-chip{bottom:calc(86px + env(safe-area-inset-bottom,0px));padding-left:18px}.is-chip p{font-size:15px}.is-chip em{font-size:16px}.is-chip-go{padding:0 14px;font-size:11px;letter-spacing:.1em}}
 </style>
 
 <!-- Analytics (GA4) -->
@@ -878,6 +975,16 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
     </div>
   </section>
 
+  <section class="issues-home" id="issues" aria-label="Signal issues">
+    <div class="wrap ih-wrap">
+      <div class="ih-feature"></div>
+      <p class="ih-audit">Want a read on your own Signal? <button type="button" onclick="go('sayhi')">Take the Signal Audit</button></p>
+      <h2 class="ih-start">Start with these.</h2>
+      <button class="ih-all" type="button" onclick="go('blog')">Explore all issues</button>
+      <div class="issue-list" data-limit="4"></div>
+    </div>
+  </section>
+
   <section class="signal-showcase" id="signal-teaser">
     <svg class="paint-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="1440" height="900" fill="#0A0A0A"/>
@@ -902,7 +1009,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       </form>
       <p class="nl-status" style="max-width:440px;margin:12px auto 0" aria-live="polite"></p>
       <p class="ss-fine">Free. One email every week. Unsubscribe any time.</p>
-      <button class="ss-sample" type="button" onclick="go('post-sample')">Read a sample issue &rarr;</button>
+      <button class="ss-sample" type="button" onclick="kfIssue()">Read a sample issue &rarr;</button>
     </div>
   </section>
 
@@ -948,10 +1055,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
 <div id="p-blog" class="page">
   <header class="page-header"><div class="wrap"><div class="section-label">The archive</div><h1 class="page-title">Signal <em>issues</em></h1><p class="page-sub">Every issue of Signal lands here after it's sent.</p></div></header><hr class="divider"/>
   <section class="work-section-wrapper"><div class="wrap">
-    <button class="post-item" type="button" onclick="go('post-sample')">
-      <span class="post-cat">Sample issue</span>
-      <h2>Why most copy fails the second read</h2>
-    </button>
+    <div class="issue-list"></div>
     <div class="issues-cta"><p>Get the next issue in your inbox, free.</p><button class="sayhi" onclick="kfSignup(true)">Get Signal</button></div>
   </div></section>
   <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
@@ -970,21 +1074,16 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
   <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
-<!-- BLOG POST TEMPLATE (sample post) -->
-<div id="p-post-sample" class="page">
-  <header class="page-header"><div class="wrap"><div class="section-label">Signal · Sample issue</div><h1 class="page-title" style="max-width:900px">Why most copy fails <em>the second read</em></h1><p class="post-meta">Kieran Fielder · 4 min read</p></div></header><hr class="divider"/>
-  <article class="post-wrap">
-    <p>Anyone can write copy that survives the first read. The first read is fast, generous, half-skimmed on a phone — it forgives almost everything. The sale falls apart on the second read: the one where your prospect comes back an hour later, defences up, looking for a reason to say no.</p>
-    <h2>The second read is a stress test</h2>
-    <p>On the second read, adjectives collapse. "Effortless", "seamless", "powerful" — the reader doesn't feel them twice. What survives is anything with weight: a number, a mechanism, a named customer, a specific bad day the product prevents. That's why the strongest line in most of my drafts is usually the least decorated one.</p>
-    <blockquote>"Adjectives get you the first read. Evidence gets you the reply."</blockquote>
-    <p>So when I edit, I do the second read on purpose. Same copy, next morning, phone in hand, pretending I'm busy and mildly annoyed — because that's exactly who's reading it.</p>
-    <h2>Steal the checklist</h2>
-    <p>Cut every claim you can't back within one sentence. Replace one adjective per paragraph with a fact. Read the call-to-action as if you've already been interrupted twice. If it still earns the click, ship it.</p>
-    <div class="post-cta"><p>Enjoyed this? Signal is this, every week, free.</p><button class="sayhi" onclick="kfSignup(true)">Get Signal</button></div>
-  </article>
-  <div class="next-strip"><div class="wrap"><div class="next-inner"><div><div class="next-label">Back to</div><div class="next-title-txt">Signal issues</div></div><button class="next-arrow" onclick="go('blog')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button></div></div></div>
+<!-- ISSUE PAGE. One template; kfIssue(slug) fills it from KF_ISSUES. -->
+<div id="p-issue" class="page">
+  <article class="is-wrap" id="issue-body"></article>
+  <div class="next-strip"><div class="wrap"><div class="next-inner"><div><div class="next-label">Back to</div><div class="next-title-txt">Signal issues</div></div><button class="next-arrow" onclick="go('blog')" aria-label="Back to Signal issues"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button></div></div></div>
   <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
+</div>
+<div class="is-chip" role="region" aria-label="Get Signal" hidden>
+  <p>Get this <em>every week.</em></p>
+  <button class="is-chip-go" type="button" onclick="kfChipSignup()">Receive Signal</button>
+  <button class="is-chip-x" type="button" aria-label="Dismiss" onclick="kfChipDismiss()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 
 <!-- PRIVACY PAGE -->
@@ -1026,10 +1125,14 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
 
 
 <script>
-const PAGES = ['home','blog','read','sayhi','post-sample','privacy'];
+const PAGES = ['home','blog','read','sayhi','issue','privacy'];
+const KF_START_HASH = location.hash; // read before the first go() tidies the address
 
+let goToken = 0; // only the latest page switch gets to finish (two quick calls can't both show a page)
 function go(id, anchorId) {
+  const tok = ++goToken;
   if (!PAGES.includes(id)) { id = 'home'; anchorId = undefined; } // old links (work, services, case studies) land home
+  if (id !== 'issue' && /^#issue\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   PAGES.forEach(p => { const el = document.getElementById('p-'+p); if(el){ el.classList.remove('active','visible'); el.style.display = ''; } });
   document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
   const nbAudit = document.getElementById('nb-audit');
@@ -1045,8 +1148,10 @@ function go(id, anchorId) {
   if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 
   requestAnimationFrame(() => {
+    if (tok !== goToken) return;
     page.classList.add('active');
     requestAnimationFrame(() => {
+      if (tok !== goToken) return;
       page.classList.add('visible');
       activateReveals(page);
       window.scrollTo(0, 0);
@@ -1649,7 +1754,7 @@ go('home');
     { label: 'About the writer', keys: 'bio who kieran writer', run: () => go('home', 'about') },
     { label: 'What is Signal', keys: 'framework positioning psychology creative growth', run: () => go('home', 'signal-explain') },
     { label: 'Signal issues', keys: 'archive posts blog read issue', run: () => go('blog') },
-    { label: 'Sample issue', keys: 'example read second copy', run: () => go('post-sample') },
+    { label: 'Latest issue', keys: 'sample example read newest', run: () => kfIssue() },
     { label: 'Get Signal, free', keys: 'subscribe email newsletter weekly sign up join', run: () => kfSignup(true) },
     { label: 'The newsletter page', keys: 'signal newsletter subscribe about', run: () => go('read') },
     { label: 'Signal Audit', keys: 'audit diagnostic score test', run: () => go('sayhi') },
@@ -1752,7 +1857,7 @@ go('home');
 (function () {
   const meta = document.getElementById('theme-color');
   const HOME = [['hero', '#FF4D00'], ['signal-explain', '#0A0A0A'], ['signal-teaser', '#0A0A0A'], ['about', '#FFFFFF'], ['contact', '#0A0A0A']];
-  const PAGE = { blog: '#FFFFFF', read: '#0A0A0A', sayhi: '#FFFFFF', privacy: '#FFFFFF', 'post-sample': '#FFFFFF' };
+  const PAGE = { blog: '#FFFFFF', read: '#0A0A0A', sayhi: '#FFFFFF', privacy: '#FFFFFF', issue: '#FFFFFF' };
   let current = '';
   const paintTone = () => {
     if (!meta) return;
@@ -1855,7 +1960,7 @@ go('home');
   const tabs = Array.from(bar.querySelectorAll('.tab'));
   const input = bar.querySelector('.tb-input'), status = bar.querySelector('.tb-status');
   const hero = document.getElementById('hero');
-  const KEYS = { 'p-home': 'home', 'p-blog': 'issues', 'p-post-sample': 'issues', 'p-sayhi': 'audit', 'p-read': 'signal' };
+  const KEYS = { 'p-home': 'home', 'p-blog': 'issues', 'p-issue': 'issues', 'p-sayhi': 'audit', 'p-read': 'signal' };
   let manual = false, dismissed = false, subscribed = false;
   try { subscribed = localStorage.getItem('kf-subscribed') === '1'; } catch (e) {}
   const set = (on) => {
@@ -1909,6 +2014,187 @@ go('home');
     c.removeAttribute('style');
     grid.appendChild(c);
   });
+})();
+
+// ── Signal issues. Each issue is one entry below; the home card, both lists and the reading page are drawn from it.
+// To add a real issue: copy an entry to the top, change the words, and drop "sample" (it marks placeholder issues).
+const KF_ISSUES = [
+  {
+    slug: 'one-sentence-test', cat: 'Positioning', sample: true,
+    title: 'The one-sentence test your SaaS homepage <em>keeps failing</em>',
+    dek: 'If a stranger can’t repeat what you do after five seconds, nothing below the fold gets read. Here’s how to pass.',
+    pull: { q: '“So… what does it actually do?”', t: 'Write the sentence your best customer uses to describe you to a colleague, and put it above the fold.', m: 'Not your mission statement. Their words, in their order.' },
+    body: [
+      { h: 'Where the sentence goes missing', p: [
+        'Most SaaS homepages open with an ambition: “The platform for modern teams.” “Work, reimagined.” Ambitions are easy to agree with and impossible to repeat. A visitor from an ad gives you about five seconds, and in those five seconds they want one thing: what is this, and is it for me?',
+        'The sentence goes missing because your team knows too much. You’ve heard the product explained a thousand ways, so the plain version feels obvious. Your buyer has never heard it once.' ] },
+      { h: 'Three ways to find it', items: [
+        { h: 'Listen to the sales call, not the pitch deck', p: 'Somewhere in your call recordings a customer explains you better than your homepage does. Write down the exact words. They are usually shorter than yours and far more specific.' },
+        { h: 'Read your best reviews out loud', p: 'Reviews are buyers explaining you to other buyers. Look for the phrase that keeps coming back. That repetition is your positioning, already market-tested.' },
+        { h: 'Ask for the before', p: 'Ask three customers what they used before you. The answer tells you what you’re really replacing, and the sentence often writes itself: “Like a spreadsheet, without the copy-paste.”' } ] },
+      { h: 'Then test it', p: [
+        'Show the new headline to five people outside your industry for five seconds. Ask what it does and who it’s for. If they can’t say, rewrite it. If they can, you’ve found your Signal, and everything below the fold finally gets a chance to be read.' ] }
+    ]
+  },
+  {
+    slug: 'clarity-beats-capability', cat: 'Psychology', sample: true,
+    title: 'Why buyers pick the tool they <em>already understand</em>',
+    dek: 'Most SaaS deals aren’t lost to a better product. They’re lost to a clearer one.',
+    pull: { q: '“Is this going to be a pain to switch to?”', t: 'Show the first ten minutes, not the feature list.', m: 'A short recording of day one beats ten feature tiles.' },
+    body: [
+      { h: 'Clarity beats capability', p: [
+        'Your buyer isn’t only choosing software. They’re choosing something they’ll have to defend: to their boss, to their team, to themselves when onboarding drags. Every unclear page adds risk to that choice, and people avoid risk long before they compare features.',
+        'So the product that feels easiest to understand often wins, even when it does less. Clarity is a feature. It just never appears in the comparison table.' ] },
+      { h: 'Three signals that lower the risk', items: [
+        { h: 'Name what they’re replacing', p: 'Buyers think in switches, not categories. “Swap the weekly status meeting for a two-minute update” is easier to picture than “async collaboration platform.”' },
+        { h: 'Show the first ten minutes', p: 'Fear of switching is fear of the unknown first week. A short walkthrough of day one turns the unknown into something they’ve already watched.' },
+        { h: 'Give them a sentence to forward', p: 'Most B2B deals need a second yes. Give your champion a line they can paste into Slack that makes the case without you in the room.' } ] },
+      { h: 'The takeaway', p: [
+        'Before you add another feature to the page, remove one source of doubt. The tool that feels safe to choose gets chosen.' ] }
+    ]
+  },
+  {
+    slug: 'changelog-growth-channel', cat: 'Growth', sample: true,
+    title: 'Your changelog is a <em>growth channel</em>',
+    dek: 'You ship every week and tell almost nobody. Here’s how to turn release notes into reasons to come back.',
+    pull: { q: '“What’s new since I last logged in?”', t: 'Rewrite every release note as the problem it solves, in the customer’s words.', m: '“Faster exports” becomes “Month-end reports in seconds, not minutes.”' },
+    body: [
+      { h: 'Shipping isn’t telling', p: [
+        'Most SaaS teams ship more than their customers will ever notice. The work lands in a changelog written for engineers, and the people who asked for it never find out. To them, the product hasn’t changed in months.',
+        'Every release is a small reason for a quiet account to come back. Most of those reasons go unsent.' ] },
+      { h: 'Three habits that make releases sell', items: [
+        { h: 'Lead with the problem', p: 'Nobody wants “improved filtering”. They want to find last quarter’s invoices without scrolling. Write the before, then the after.' },
+        { h: 'Tell the people who asked', p: 'Tag feature requests to the accounts behind them. When it ships, a personal note to those customers does more than any launch post.' },
+        { h: 'Show it where they already are', p: 'A one-line message inside the product, at the moment it’s useful, beats an email they’ll skim on Friday.' } ] },
+      { h: 'Why it compounds', p: [
+        'Each clear release note reminds a customer they chose a product that keeps getting better. That feeling is retention, and retention is the cheapest growth you’ll ever buy.' ] }
+    ]
+  },
+  {
+    slug: 'second-read', cat: 'Creative', sample: true,
+    title: 'Why most copy fails <em>the second read</em>',
+    dek: 'Anyone can write copy that survives the first read. The sale falls apart on the second.',
+    pull: { q: '“Would I still believe this tomorrow morning?”', t: 'Cut every claim you can’t back within one sentence.', m: 'Then replace one adjective per paragraph with a fact.' },
+    body: [
+      { p: [ 'Anyone can write copy that survives the first read. The first read is fast, generous, half-skimmed on a phone, and it forgives almost everything. The sale falls apart on the second read: the one where your prospect comes back an hour later, defences up, looking for a reason to say no.' ] },
+      { h: 'The second read is a stress test', p: [
+        'On the second read, adjectives collapse. “Effortless”, “seamless”, “powerful”: the reader doesn’t feel them twice. What survives is anything with weight: a number, a mechanism, a named customer, a specific bad day the product prevents. That’s why the strongest line in most of my drafts is usually the least decorated one.' ],
+        quote: '“Adjectives get you the first read. Evidence gets you the reply.”',
+        after: [ 'So when I edit, I do the second read on purpose. Same copy, next morning, phone in hand, pretending I’m busy and mildly annoyed, because that’s exactly who’s reading it.' ] },
+      { h: 'Steal the checklist', p: [
+        'Cut every claim you can’t back within one sentence. Replace one adjective per paragraph with a fact. Read the call to action as if you’ve already been interrupted twice. If it still earns the click, ship it.' ] }
+    ]
+  }
+];
+
+(function () {
+  const plain = (html) => html.replace(/<[^>]+>/g, '');
+  const words = (it) => {
+    let t = it.dek + ' ' + it.pull.q + ' ' + it.pull.t;
+    it.body.forEach((sec) => {
+      t += ' ' + (sec.h || '') + ' ' + (sec.p || []).join(' ') + ' ' + (sec.quote || '') + ' ' + (sec.after || []).join(' ');
+      (sec.items || []).forEach((x) => { t += ' ' + x.h + ' ' + x.p; });
+    });
+    return plain(t).split(/\s+/).length;
+  };
+  const mins = (it) => Math.max(2, Math.round(words(it) / 200));
+  const bySlug = (slug) => KF_ISSUES.find((x) => x.slug === slug) || KF_ISSUES[0];
+  const idFor = (text) => 'is-' + plain(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const pullHtml = (it) => '<div class="is-pull"><p class="is-pull-l">The question</p><p class="is-pull-q">' + it.pull.q + '</p>' +
+    '<p class="is-pull-l is-pull-l2">What to try</p><p class="is-pull-t">' + it.pull.t + '</p><p class="is-pull-m">' + it.pull.m + '</p></div>';
+
+  // Home: the feature card (the newest issue).
+  const feature = document.querySelector('.ih-feature');
+  if (feature) {
+    const it = KF_ISSUES[0];
+    feature.innerHTML = '<article class="ih-card">' +
+      '<div class="ih-card-head"><span class="ih-mark">Signal<i>.</i></span><span class="ih-kind">The weekly newsletter</span></div>' +
+      '<div class="ih-card-body"><div class="ih-meta"><span>' + (it.sample ? 'Sample issue' : 'From the archive') + ' · ' + it.cat + '</span><span>' + mins(it) + ' min read</span></div>' +
+      '<h3 class="ih-title">' + plain(it.title) + '</h3><p class="ih-dek">' + it.dek + '</p>' + pullHtml(it) + '</div>' +
+      '<button class="ih-read" type="button" onclick="kfIssue(\'' + it.slug + '\')">Read the full issue<span aria-hidden="true">→</span></button></article>';
+  }
+  // Lists (home and the Issues page).
+  document.querySelectorAll('.issue-list').forEach((list) => {
+    const limit = +list.dataset.limit || KF_ISSUES.length;
+    list.innerHTML = KF_ISSUES.slice(0, limit).map((it, i) =>
+      '<button class="il-item" type="button" onclick="kfIssue(\'' + it.slug + '\')">' +
+      '<span class="il-top"><span class="il-cat">' + it.cat + '</span>' + (i === 0 ? '<span class="il-pill">Latest issue</span>' : '') +
+      (it.sample ? '<span class="il-sample">Sample</span>' : '') + '</span>' +
+      '<span class="il-title">' + plain(it.title) + '</span><span class="il-dek">' + it.dek + '</span>' +
+      '<span class="il-time">' + mins(it) + ' min read</span></button>').join('');
+  });
+
+  // Reading page.
+  const body = document.getElementById('issue-body');
+  window.kfIssue = (slug) => {
+    const it = bySlug(slug || KF_ISSUES[0].slug);
+    const toc = [];
+    let html = '<div class="is-top"><button class="is-back" type="button" onclick="go(\'blog\')">Signal issues</button><span>The weekly newsletter</span></div>' +
+      '<p class="is-cat">' + it.cat + '</p><h1 class="is-title">' + it.title + '</h1>' +
+      '<p class="is-meta">' + (it.sample ? 'Sample issue' : 'Signal') + '<span>' + mins(it) + ' minute read</span></p>' +
+      '<div class="is-by"><span class="is-avatar" aria-hidden="true">KF<svg viewBox="0 0 26 10" fill="none"><path d="M0 5H6L8 1L11 9L13 5H26" stroke="var(--orange)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+      '<span><b>Kieran Fielder</b><small>Writer of Signal</small></span></div>' +
+      '<div class="is-actions"><button type="button" class="is-pill is-pill-go" onclick="kfSignup(true)">Receive Signal</button><button type="button" class="is-pill" onclick="kfShareIssue(this)">Share</button></div>';
+    let main = '';
+    it.body.forEach((sec) => {
+      if (sec.h) { const id = idFor(sec.h); toc.push({ id, h: sec.h, sub: [] }); main += '<h2 id="' + id + '">' + sec.h + '</h2>'; }
+      (sec.p || []).forEach((t) => { main += '<p>' + t + '</p>'; });
+      if (sec.quote) main += '<blockquote>' + sec.quote + '</blockquote>';
+      (sec.after || []).forEach((t) => { main += '<p>' + t + '</p>'; });
+      (sec.items || []).forEach((x, n) => {
+        const id = idFor(x.h);
+        if (toc.length) toc[toc.length - 1].sub.push({ id, h: x.h });
+        main += '<div class="is-item" id="' + id + '"><span class="is-n">' + (n + 1) + '</span><h3>' + x.h + '</h3></div><p>' + x.p + '</p>';
+      });
+    });
+    if (toc.length) {
+      html += '<details class="is-toc"><summary>In this issue</summary><ol>' + toc.map((t) =>
+        '<li><a href="#' + t.id + '">' + t.h + '</a>' + (t.sub.length ? '<ol>' + t.sub.map((x) => '<li><a href="#' + x.id + '">' + x.h + '</a></li>').join('') + '</ol>' : '') + '</li>').join('') + '</ol></details>';
+    }
+    html += '<p class="is-dek">' + it.dek + '</p>' + pullHtml(it) + '<div class="is-body">' + main + '</div>' +
+      '<div class="is-end"><p>Enjoyed this? Signal is this, every week, free.</p><button class="sayhi" type="button" onclick="kfSignup(true)">Receive Signal</button></div>';
+    body.innerHTML = html;
+    body.dataset.slug = it.slug;
+    body.querySelectorAll('.is-toc a').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }));
+    issueTitle = plain(it.title) + ' · Signal';
+    go('issue');
+    history.replaceState(null, '', location.pathname + location.search + '#issue/' + it.slug);
+  };
+  // The tab title follows the page actually showing: the issue's title while reading, the site title otherwise.
+  const baseTitle = document.title;
+  let issueTitle = baseTitle;
+  new MutationObserver(() => { document.title = document.getElementById('p-issue').classList.contains('active') ? issueTitle : baseTitle; })
+    .observe(document.getElementById('p-issue'), { attributes: true, attributeFilter: ['class'] });
+
+  window.kfShareIssue = (btn) => {
+    const url = location.href, title = document.title;
+    const done = () => { const t = btn.textContent; btn.textContent = 'Link copied'; setTimeout(() => { btn.textContent = t; }, 1800); };
+    if (navigator.share) navigator.share({ title, url }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => {});
+  };
+
+  // Floating "Get this every week" bar on the reading page (above the phone tab bar), once you're into the issue.
+  const chip = document.querySelector('.is-chip');
+  let chipGone = false;
+  const subscribed = () => { try { return localStorage.getItem('kf-subscribed') === '1'; } catch (e) { return false; } };
+  const paintChip = () => {
+    const onIssue = document.getElementById('p-issue').classList.contains('active');
+    const barOpen = document.querySelector('.tabbar').classList.contains('signup');
+    chip.hidden = !(onIssue && scrollY > 420 && !chipGone && !barOpen && !subscribed());
+  };
+  window.kfChipSignup = () => { chipGone = true; paintChip(); kfSignup(true); };
+  window.kfChipDismiss = () => { chipGone = true; paintChip(); };
+  window.addEventListener('scroll', () => requestAnimationFrame(paintChip), { passive: true });
+  new MutationObserver(paintChip).observe(document.querySelector('.tabbar'), { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(paintChip).observe(document.getElementById('p-issue'), { attributes: true, attributeFilter: ['class'] });
+
+  // Shared links (#issue/slug) open that issue.
+  const m = KF_START_HASH.match(/^#issue\/([a-z0-9-]+)/);
+  if (m) kfIssue(m[1]);
 })();
 
 // Blur reveal: every line in "What is Signal?" (and the newsletter promise and footer lines) comes into focus word
