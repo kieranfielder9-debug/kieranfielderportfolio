@@ -4,8 +4,15 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <meta name="theme-color" content="#FF4D00" id="theme-color"/>
-<title>Kieran Fielder — Do you want to stand out?</title>
-<meta name="description" content="Kieran Fielder — Creative. Growth. Marketer."/>
+<title>Signal — the SaaS growth and brand growth newsletter by Kieran Fielder</title>
+<meta name="description" content="Signal is a free weekly newsletter by Kieran Fielder on SaaS growth and brand growth: positioning, buyer psychology, creative and growth, one breakdown at a time."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Signal by Kieran Fielder"/>
+<meta property="og:title" content="Signal — the SaaS growth and brand growth newsletter"/>
+<meta property="og:description" content="A free weekly newsletter by Kieran Fielder on how SaaS brands grow, and how they become impossible to confuse with anyone else."/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Signal — the SaaS growth and brand growth newsletter"/>
+<meta name="twitter:description" content="A free weekly newsletter by Kieran Fielder on how SaaS brands grow, and how they become impossible to confuse with anyone else."/>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="white"/><text x="27" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="%230A0A0A">K</text><text x="73" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="%230A0A0A">F</text><path d="M12 71 H39 M61 71 H88" stroke="%230A0A0A" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M39 71 C44 67 46.5 58 48 48 C50 60 51.5 78 54.5 86 C56.5 79 58.5 73 61 71" stroke="%23FF4D00" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -649,15 +656,22 @@ footer .seam-tex{height:72px}
 }
 /* BLUR REVEAL. Statement lines come into focus word by word as they scroll up the screen (set by the script). */
 .br-w{display:inline-block}
-/* PHONE TAB BAR. A floating ink capsule with four tabs; the KF mark is the Home icon, so the corner badge steps aside. */
-.tabbar{display:none}
+/* BOTTOM BAR. A floating ink capsule on phones and laptops. On the home hero it is the Signal sign-up; after
+   scrolling it is the navigation (Home, Issues, Signal, Audit, Jump). The KF mark is the Home icon, so on phones the
+   corner badge steps aside. Footers get room so nothing ends up under the bar. */
+.tabbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100vw - 28px));transform:translateX(-50%);z-index:95;display:flex;gap:4px;padding:6px;background:rgba(10,10,10,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 6px;border:0;border-radius:16px;background:none;color:rgba(255,255,255,.62);font:600 13px/1 'DM Sans',sans-serif;letter-spacing:.02em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.tab svg{width:20px;height:20px;flex-shrink:0}
+.tab[data-tab="home"] svg{width:24px}
+.tab:hover{color:#fff}
+.tab.on{background:rgba(255,77,0,.18);color:var(--orange)}
+.tab:active{transform:scale(.96)}
+footer{padding-bottom:128px!important}
 @media (max-width:700px){
-  .tabbar{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:95;display:flex;gap:4px;padding:6px;background:rgba(10,10,10,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
-  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 4px 8px;border:0;border-radius:16px;background:none;color:rgba(255,255,255,.62);font:600 11px/1 'DM Sans',sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+  .tabbar{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .tab{flex-direction:column;gap:6px;padding:9px 2px 8px;font-size:11px;letter-spacing:.04em}
   .tab svg{width:22px;height:22px}
   .tab[data-tab="home"] svg{width:26px}
-  .tab.on{background:rgba(255,77,0,.18);color:var(--orange)}
-  .tab:active{transform:scale(.96)}
   .kf-badge{display:none!important}
   footer{padding-bottom:150px!important}
 }
@@ -689,27 +703,38 @@ footer .seam-tex{height:72px}
   .nav-links button.nav-signal .nav-signal-dot{display:none}
 }
 @media (prefers-reduced-motion:reduce){.mobile-menu.open{animation:none}}
-/* SIGN-UP IN THE TAB BAR (phones). Signal, or the hero button, turns the bar into the newsletter field. */
+/* SIGN-UP IN THE BAR. On the hero (or from Signal / any Get Signal button) the bar is the newsletter field. The caption
+   only shows when someone opened it on purpose; on the hero, the line under the headline already says what it is. */
 .tb-form,.tb-cap,.tb-status{display:none}
-@media (max-width:700px){
-  .tabbar.signup{border-color:rgba(255,77,0,.6);box-shadow:0 0 0 4px rgba(255,77,0,.15),0 14px 40px rgba(0,0,0,.35)}
-  .tabbar.signup .tab{display:none}
-  .tabbar.signup .tb-form{display:flex;flex:1;align-items:center;gap:6px;animation:tbIn .28s cubic-bezier(.2,.9,.3,1.1)}
-  .tb-input{flex:1;min-width:0;height:52px;padding:0 6px 0 14px;background:none;border:0;outline:none;color:#fff;font:500 16px/1.2 'DM Sans',sans-serif}
-  .tb-input::placeholder{color:rgba(255,255,255,.5)}
-  .tb-go{height:48px;padding:0 20px;border:0;border-radius:16px;background:var(--orange);color:var(--ink);font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-  .tb-go:disabled{opacity:.6}
-  .tb-x{width:40px;height:48px;display:grid;place-items:center;border:0;background:none;color:rgba(255,255,255,.6);cursor:pointer}
-  .tb-x svg{width:18px;height:18px}
-  .tb-cap,.tb-status{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 48px);margin:0;padding:8px 14px;border-radius:14px;background:rgba(10,10,10,.92);color:#fff;font:600 12px/1.4 'DM Sans',sans-serif;text-align:center}
-  .tabbar.signup .tb-cap{display:block}
-  .tabbar.signup .tb-status:not(:empty){display:block}
-  .tabbar:has(.tb-status:not(:empty)) .tb-cap{display:none}
-  .tb-status.is-success{color:#fff}
-  .tb-status.is-error{color:#FF9A8A}
-}
-.signup-open #hero .hb-signup-btn.hb3-cta{opacity:0!important;transform:translateY(10px) scale(.96)!important;pointer-events:none;transition:opacity .25s ease,transform .25s ease!important;transition-delay:0s!important}
+.tabbar.signup{border-color:rgba(255,77,0,.6);box-shadow:0 0 0 4px rgba(255,77,0,.15),0 14px 40px rgba(0,0,0,.35)}
+.tabbar.signup .tab{display:none}
+.tabbar.signup .tb-form{display:flex;flex:1;min-width:0;align-items:center;gap:6px;animation:tbIn .28s cubic-bezier(.2,.9,.3,1.1)}
+.tb-input{flex:1;min-width:0;width:0;height:50px;padding:0 6px 0 16px;background:none;border:0;outline:none;color:#fff;font:500 16px/1.2 'DM Sans',sans-serif}
+.tb-input::placeholder{color:rgba(255,255,255,.5)}
+.tb-go{height:48px;padding:0 20px;border:0;border-radius:16px;background:var(--orange);color:var(--ink);font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .2s}
+.tb-go:hover{background:#fff}
+.tb-go:disabled{opacity:.6}
+.tb-x{width:40px;height:48px;flex-shrink:0;display:grid;place-items:center;border:0;background:none;color:rgba(255,255,255,.6);cursor:pointer}
+.tb-x:hover{color:#fff}
+.tb-x svg{width:18px;height:18px}
+.tb-cap,.tb-status{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 48px);margin:0;padding:8px 14px;border-radius:14px;background:rgba(10,10,10,.92);color:#fff;font:600 12px/1.4 'DM Sans',sans-serif;text-align:center}
+.tabbar.signup.manual .tb-cap{display:block}
+.tabbar.signup .tb-status:not(:empty){display:block}
+.tabbar:has(.tb-status:not(:empty)) .tb-cap{display:none}
+.tb-status.is-success{color:#fff}
+.tb-status.is-error{color:#FF9A8A}
+@media (max-width:380px){.tb-go{padding:0 14px;letter-spacing:.1em}}
 @keyframes tbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tabbar.signup .tb-form{animation:none}}
+/* HERO SUBLINE. Says what Signal is, under the headline; the sign-up itself is the bar below. */
+.hb3-sub{margin:20px auto 0;max-width:520px;font:600 clamp(15px,1.35vw,19px)/1.45 'DM Sans',sans-serif;letter-spacing:0;color:var(--ink)}
+#hero.hb3-in .hb3-w.hb3-sub{opacity:1;transform:none;transition-delay:.88s}
+@media (max-width:640px) and (max-aspect-ratio:1/1){.hb3-sub{margin-top:14px;font-size:15px;max-width:320px}}
+/* Newsletter extras: "Read a sample issue" under the mid-page sign-up, and the sign-up line on the Issues page. */
+.ss-sample{margin:18px auto 0;display:inline-block;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.35);padding:0 0 2px;color:#fff;font:700 13px/1.4 'DM Sans',sans-serif;cursor:pointer;transition:color .2s,border-color .2s}
+.ss-sample:hover{color:var(--orange);border-color:var(--orange)}
+.issues-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:48px;padding:28px 0;border-top:2px solid var(--ink)}
+.issues-cta p{margin:0;font:500 clamp(20px,2.2vw,26px)/1.3 'Poppins',sans-serif;color:var(--ink)}
 /* NEWSLETTER PAGE (phones). Compact, so the sign-up sits inside the first screen, above the tab bar. */
 @media (max-width:640px){
   .nl-hero{min-height:0;align-items:flex-start;padding:36px 0 56px}
@@ -744,12 +769,10 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
   </div>
 </nav>
 <div id="mobile-menu" class="mobile-menu" role="menu" aria-label="Explore">
-  <p class="mm-label">More from Kieran</p>
-  <button role="menuitem" onclick="go('work')">The Work</button>
-  <button role="menuitem" onclick="go('services')">Services</button>
-  <button role="menuitem" onclick="go('blog')">Blog</button>
-  <button role="menuitem" onclick="go('home','about')">About</button>
-  <button role="menuitem" onclick="go('read')">Newsletter</button>
+  <p class="mm-label">More from Signal</p>
+  <button role="menuitem" onclick="toggleMenu(false);kfSignup(true)">Get Signal, free</button>
+  <button role="menuitem" onclick="go('blog')">Signal issues</button>
+  <button role="menuitem" onclick="go('home','about')">About the writer</button>
   <button role="menuitem" onclick="go('sayhi')">Signal Audit</button>
   <div class="mm-rule"></div>
   <button class="mm-jump" role="menuitem" onclick="toggleMenu(false);kfJump()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Jump to anything<kbd>/</kbd></button>
@@ -763,17 +786,19 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
   <span class="kf-label">Kieran Fielder — Brand Copywriter</span>
 </button>
 
-<!-- PHONE TAB BAR. Floating at the bottom on phones; Jump opens the same quick-jump panel as / on a laptop. -->
-<div class="tabbar" role="navigation" aria-label="Quick navigation">
+<!-- BOTTOM BAR. On the home hero it is the Signal sign-up; scroll down (or open another page) and it becomes the
+     navigation. Signal opens the sign-up again at any time. Phones and laptops. -->
+<div class="tabbar" role="navigation" aria-label="Signal">
   <button class="tab" type="button" data-tab="home" onclick="go('home')"><svg viewBox="0 0 26 12" fill="none" aria-hidden="true"><path d="M0 6H6L8 2L11 10L13 6H26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></button>
-  <button class="tab" type="button" data-tab="work" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Work</span></button>
-  <button class="tab" type="button" data-tab="read" onclick="kfSignup(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span>Signal</span></button>
+  <button class="tab" type="button" data-tab="issues" onclick="go('blog')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg><span>Issues</span></button>
+  <button class="tab" type="button" data-tab="signal" onclick="kfSignup(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span>Signal</span></button>
+  <button class="tab" type="button" data-tab="audit" onclick="go('sayhi')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg><span>Audit</span></button>
   <button class="tab" type="button" data-tab="jump" onclick="kfJump()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Jump</span></button>
-  <p class="tb-cap">The Signal Newsletter · one email every week</p>
-  <form class="tb-form" onsubmit="return subscribeNL(this)">
+  <p class="tb-cap">Signal · the free weekly newsletter on SaaS growth and brand growth</p>
+  <form class="tb-form" onsubmit="return subscribeNL(this)" aria-label="Sign up to Signal">
     <input class="tb-input" type="email" required autocomplete="email" placeholder="your@email.com" name="em" aria-label="Your email address"/>
     <input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"/>
-    <button class="tb-go" type="submit">Join</button>
+    <button class="tb-go" type="submit">Get Signal</button>
     <button class="tb-x" type="button" aria-label="Close sign-up" onclick="kfSignup(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </form>
   <p class="nl-status tb-status" aria-live="polite"></p>
@@ -791,7 +816,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       <h1 class="hb3-w hb3-c">don't make noise.</h1>
       <p class="hb3-w hb3-d">They show&hellip;</p>
       <h1 class="hb3-w hb3-signal"><span class="sub-signal">Signal</span>.</h1>
-      <button class="hb-signup-btn hb3-cta" onclick="kfNewsletter()"><span class="hb-btn-label">The Signal Newsletter</span></button>
+      <p class="hb3-w hb3-sub">A free weekly newsletter on SaaS growth and brand growth, by Kieran&nbsp;Fielder.</p>
     </div>
   </section>
 
@@ -807,36 +832,36 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
         <span class="se-impact-dot"></span>
       </div>
       <p class="se-claim se-claim-1">Signal is the angle only you see.</p>
-      <p class="se-claim se-claim-2 reveal">What makes your brand impossible to confuse with anyone else.</p>
+      <p class="se-claim se-claim-2 reveal">A weekly newsletter on how SaaS brands grow, and how they become impossible to confuse with anyone else.</p>
       <div class="se-framework">
-        <p class="se-framework-label">Signal is&hellip;</p>
+        <p class="se-framework-label">Every issue covers&hellip;</p>
         <div class="se-rail">
         <div class="se-framework-grid">
           <div class="se-framework-item">
             <span class="se-framework-num">01</span>
             <h3>Positioning</h3>
-            <p>What you're known for, in one sentence.</p>
+            <p>What your product is known for, in one sentence.</p>
           </div>
           <div class="se-framework-item">
             <span class="se-framework-num">02</span>
             <h3>Psychology</h3>
-            <p>Why people choose you over anyone else.</p>
+            <p>Why buyers pick you over every other tool.</p>
           </div>
           <div class="se-framework-item">
             <span class="se-framework-num">03</span>
             <h3>Creative</h3>
-            <p>What makes that idea stick in someone's head.</p>
+            <p>The words and ideas that make it stick.</p>
           </div>
           <div class="se-framework-item">
             <span class="se-framework-num">04</span>
             <h3>Growth</h3>
-            <p>How that turns into customers.</p>
+            <p>How that turns into sign-ups, revenue and retention.</p>
           </div>
         </div>
         </div>
       </div>
       <div class="se-beats reveal">
-        <p class="se-doors">Read every week in <a href="#signal-teaser" class="se-doors-link">The Signal Newsletter</a>.</p>
+        <p class="se-doors">Free, every week. <a href="#signal-teaser" class="se-doors-link" onclick="kfSignup(true);return false;">Get Signal</a>.</p>
       </div>
     </div>
   </section>
@@ -857,45 +882,46 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
     <div class="wrap ss-solo">
       <p class="ss-kicker"><span class="ss-dot"></span>Signal</p>
       <h2 class="ss-title">SIGNAL</h2>
-      <p class="ss-promise">Never quite sure what your brand should say? Signal tells you, every week.</p>
+      <p class="ss-promise">Never quite sure what your SaaS brand should say, or how it should grow? Signal breaks it down, every week.</p>
       <form class="nl-form" style="max-width:440px;margin:0 auto" onsubmit="return subscribeNL(this)">
         <input class="nl-input" type="email" required autocomplete="email" placeholder="your@email.com" name="em" aria-label="Your email address"/>
         <input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"/>
-        <button class="nl-btn" type="submit">Receive Signal</button>
+        <button class="nl-btn" type="submit">Get Signal</button>
       </form>
       <p class="nl-status" style="max-width:440px;margin:12px auto 0" aria-live="polite"></p>
-      <p class="ss-fine">One email every week. Unsubscribe at any point if you don't get value.</p>
+      <p class="ss-fine">Free. One email every week. Unsubscribe any time.</p>
+      <button class="ss-sample" type="button" onclick="go('post-sample')">Read a sample issue &rarr;</button>
     </div>
   </section>
 
   <section id="about" class="about-section scroll-target">
     <div class="ab-ticker" aria-hidden="true">
       <div class="ab-track">
-        <span class="ab-set">Brand Strategy<i class="ab-star"></i>Product Copy<i class="ab-star"></i>Content<i class="ab-star"></i>Growth<i class="ab-star"></i></span>
-        <span class="ab-set">Brand Strategy<i class="ab-star"></i>Product Copy<i class="ab-star"></i>Content<i class="ab-star"></i>Growth<i class="ab-star"></i></span>
-        <span class="ab-set">Brand Strategy<i class="ab-star"></i>Product Copy<i class="ab-star"></i>Content<i class="ab-star"></i>Growth<i class="ab-star"></i></span>
-        <span class="ab-set">Brand Strategy<i class="ab-star"></i>Product Copy<i class="ab-star"></i>Content<i class="ab-star"></i>Growth<i class="ab-star"></i></span>
-        <span class="ab-set">Brand Strategy<i class="ab-star"></i>Product Copy<i class="ab-star"></i>Content<i class="ab-star"></i>Growth<i class="ab-star"></i></span>
-        <span class="ab-set">Brand Strategy<i class="ab-star"></i>Product Copy<i class="ab-star"></i>Content<i class="ab-star"></i>Growth<i class="ab-star"></i></span>
-        <span class="ab-set">Brand Strategy<i class="ab-star"></i>Product Copy<i class="ab-star"></i>Content<i class="ab-star"></i>Growth<i class="ab-star"></i></span>
-        <span class="ab-set">Brand Strategy<i class="ab-star"></i>Product Copy<i class="ab-star"></i>Content<i class="ab-star"></i>Growth<i class="ab-star"></i></span>
-        <span class="ab-set">Brand Strategy<i class="ab-star"></i>Product Copy<i class="ab-star"></i>Content<i class="ab-star"></i>Growth<i class="ab-star"></i></span>
-        <span class="ab-set">Brand Strategy<i class="ab-star"></i>Product Copy<i class="ab-star"></i>Content<i class="ab-star"></i>Growth<i class="ab-star"></i></span>
+        <span class="ab-set">SaaS Growth<i class="ab-star"></i>Brand Growth<i class="ab-star"></i>Positioning<i class="ab-star"></i>Copy<i class="ab-star"></i></span>
+        <span class="ab-set">SaaS Growth<i class="ab-star"></i>Brand Growth<i class="ab-star"></i>Positioning<i class="ab-star"></i>Copy<i class="ab-star"></i></span>
+        <span class="ab-set">SaaS Growth<i class="ab-star"></i>Brand Growth<i class="ab-star"></i>Positioning<i class="ab-star"></i>Copy<i class="ab-star"></i></span>
+        <span class="ab-set">SaaS Growth<i class="ab-star"></i>Brand Growth<i class="ab-star"></i>Positioning<i class="ab-star"></i>Copy<i class="ab-star"></i></span>
+        <span class="ab-set">SaaS Growth<i class="ab-star"></i>Brand Growth<i class="ab-star"></i>Positioning<i class="ab-star"></i>Copy<i class="ab-star"></i></span>
+        <span class="ab-set">SaaS Growth<i class="ab-star"></i>Brand Growth<i class="ab-star"></i>Positioning<i class="ab-star"></i>Copy<i class="ab-star"></i></span>
+        <span class="ab-set">SaaS Growth<i class="ab-star"></i>Brand Growth<i class="ab-star"></i>Positioning<i class="ab-star"></i>Copy<i class="ab-star"></i></span>
+        <span class="ab-set">SaaS Growth<i class="ab-star"></i>Brand Growth<i class="ab-star"></i>Positioning<i class="ab-star"></i>Copy<i class="ab-star"></i></span>
+        <span class="ab-set">SaaS Growth<i class="ab-star"></i>Brand Growth<i class="ab-star"></i>Positioning<i class="ab-star"></i>Copy<i class="ab-star"></i></span>
+        <span class="ab-set">SaaS Growth<i class="ab-star"></i>Brand Growth<i class="ab-star"></i>Positioning<i class="ab-star"></i>Copy<i class="ab-star"></i></span>
       </div>
     </div>
     <div class="ab-body">
-      <p class="ab-label">About &mdash; I'm Kieran, a brand copywriter</p>
-      <h2 class="ab-statement">I find what makes you different, then turn it into <em class="ab-hl"><span>a&nbsp;brand people actually remember.</span></em></h2>
+      <p class="ab-label">About &mdash; I'm Kieran, the writer of Signal</p>
+      <h2 class="ab-statement">I write Signal for SaaS teams who want growth that comes from <em class="ab-hl"><span>a&nbsp;brand people actually remember.</span></em></h2>
       <div class="ab-cols">
         <div class="ab-col">
-          <h3 class="ab-col-label">Who I work with</h3>
-          <p>Lifestyle DTC and SaaS founders who sound like everyone else in their&nbsp;category.</p>
+          <h3 class="ab-col-label">Who it's for</h3>
+          <p>SaaS founders and marketers whose product sounds like everyone else in their&nbsp;category.</p>
         </div>
         <div class="ab-col">
-          <h3 class="ab-col-label">What you walk away with</h3>
-          <p>Clarity and command across your channels, and a brand built to sustain its own&nbsp;growth.</p>
+          <h3 class="ab-col-label">What you get each week</h3>
+          <p>One breakdown of how a SaaS brand grows, and what you can take from it for&nbsp;yours.</p>
         </div>
-        <div class="ab-cta"><button class="sayhi" onclick="go('read')">Receive Signal</button></div>
+        <div class="ab-cta"><button class="sayhi" onclick="kfSignup(true)">Get Signal</button></div>
       </div>
     </div>
   </section>
@@ -906,92 +932,15 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
   </footer>
 </div>
 
-<!-- WORK PAGE -->
-<div id="p-work" class="page page-dark">
-  <header class="page-header"><div class="wrap"><h1 class="page-title">The <em>Work</em></h1></div></header><hr class="divider"/>
-  <section class="work-section-wrapper"><div class="wrap">
-    <div class="proj-grid2">
-    <button class="case-row" onclick="go('case-pulse')">
-      <span class="case-row-media"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-w-pulse"/></svg><img src="images/pulse.jpg" alt="" loading="lazy" onerror="this.remove()"/><span class="row-view"><span class="rv-what">A launch email for a freelancer bank</span><span class="rv-go">View case study</span></span></span>
-      <span class="case-row-title">Pulse Financials <em>Launch Email</em></span>
-      <span class="view-link">View case study</span>
-    </button>
-    <button class="case-row" onclick="go('case-hyundai')">
-      <span class="case-row-media"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-w-hyundai"/></svg><img src="images/hyundai.jpg" alt="" loading="lazy" onerror="this.remove()"/><span class="row-view"><span class="rv-what">Product page copy for an electric performance car</span><span class="rv-go">View case study</span></span></span>
-      <span class="case-row-title">Hyundai IONIQ 5 N <em>Product Copy</em></span>
-      <span class="view-link">View case study</span>
-    </button>
-    <button class="case-row" onclick="go('case-ad')">
-      <span class="case-row-media"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-w-vault"/></svg><img src="images/vault.jpg" alt="" loading="lazy" onerror="this.remove()"/><span class="row-view"><span class="rv-what">A Google search ad for a micro-savings app</span><span class="rv-go">View case study</span></span></span>
-      <span class="case-row-title">Vault Savings App <em>Google Ad</em></span>
-      <span class="view-link">View case study</span>
-    </button>
-    <a class="case-row" href="mailto:kieranfielder9@gmail.com">
-      <span class="case-row-media"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-w-brief"/></svg><img src="images/brief.jpg" alt="" loading="lazy" onerror="this.remove()"/><span class="row-view"><span class="rv-what">Your project — tell me about it</span><span class="rv-go">Email me</span></span></span>
-      <span class="case-row-title">Your Brief <em>Here</em></span>
-      <span class="view-link">Email me</span>
-    </a>
-    </div>
-  </div></section>
-  <footer><div class="seam seam-black"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
-</div>
-
-<!-- SERVICES PAGE -->
-<div id="p-services" class="page">
-  <header class="page-header"><div class="wrap"><div class="section-label">Services</div><h1 class="page-title">What I do</h1></div></header><hr class="divider"/>
-  <section class="services-section">
-    <div class="wrap">
-      <div class="services-rows reveal d1">
-        <div class="svc">
-          <div class="svc-media"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-svc-strategy"/></svg></div>
-          <div>
-            <h3>Brand Strategy</h3>
-            <p>Positioning, voice, messaging. The verbal blueprint for a brand people remember.</p>
-            <button class="sayhi sayhi-sm" onclick="go('work')">Explore the Portfolio</button>
-          </div>
-        </div>
-        <div class="svc">
-          <div class="svc-media"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-svc-copy"/></svg></div>
-          <div>
-            <h3>Product Copy</h3>
-            <p>Landing pages, onboarding, feature copy. Eliminate objections until only reasons to buy remain.</p>
-            <button class="sayhi sayhi-sm" onclick="go('work')">Explore the Portfolio</button>
-          </div>
-        </div>
-        <div class="svc">
-          <div class="svc-media"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-svc-ai"/></svg></div>
-          <div>
-            <h3>Content</h3>
-            <p>Building trust. Building audiences. Building communities.</p>
-            <button class="sayhi sayhi-sm" onclick="go('work')">Explore the Portfolio</button>
-          </div>
-        </div>
-        <div class="svc">
-          <div class="svc-media"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-svc-growth"/></svg></div>
-          <div>
-            <h3>Growth</h3>
-            <p>Ads, Funnels, Campaigns. Growth systems that compound.</p>
-            <button class="sayhi sayhi-sm" onclick="go('work')">Explore the Portfolio</button>
-          </div>
-        </div>
-        <div class="svc-extra">
-          <span class="svc-script">Want to find your brand signal?</span>
-          <button class="sayhi sayhi-sm" onclick="go('sayhi')">Signal Audit</button>
-        </div>
-      </div>
-    </div>
-  </section>
-  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
-</div>
-
-<!-- BLOG PAGE -->
+<!-- ISSUES PAGE (the Signal archive) -->
 <div id="p-blog" class="page">
-  <header class="page-header"><div class="wrap"><div class="section-label">The Blog</div><h1 class="page-title">Keep up to date <em>with the blog:</em></h1></div></header><hr class="divider"/>
+  <header class="page-header"><div class="wrap"><div class="section-label">The archive</div><h1 class="page-title">Signal <em>issues</em></h1><p class="page-sub">Every issue of Signal lands here after it's sent.</p></div></header><hr class="divider"/>
   <section class="work-section-wrapper"><div class="wrap">
-    <div class="post-item inert">
-      <span class="post-cat">Latest title:</span>
-      <h2>—</h2>
-    </div>
+    <button class="post-item" type="button" onclick="go('post-sample')">
+      <span class="post-cat">Sample issue</span>
+      <h2>Why most copy fails the second read</h2>
+    </button>
+    <div class="issues-cta"><p>Get the next issue in your inbox, free.</p><button class="sayhi" onclick="kfSignup(true)">Get Signal</button></div>
   </div></section>
   <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
@@ -1002,8 +951,8 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
   <section class="contact-section"><div class="wrap">
     <div class="c-soon">
       <p class="c-soon-lead">Not open yet.</p>
-      <p class="c-soon-sub">Try the newsletter instead.</p>
-      <button class="sayhi" onclick="go('read')">Receive Signal</button>
+      <p class="c-soon-sub">Get Signal while you wait: the audit goes to subscribers first.</p>
+      <button class="sayhi" onclick="kfSignup(true)">Get Signal</button>
     </div>
   </div></section>
   <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
@@ -1011,7 +960,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
 
 <!-- BLOG POST TEMPLATE (sample post) -->
 <div id="p-post-sample" class="page">
-  <header class="page-header"><div class="wrap"><div class="section-label">The Blog</div><h1 class="page-title" style="max-width:900px">Why most copy fails <em>the second read</em></h1><p class="post-meta">Kieran Fielder · 4 min read · Sample post — template preview</p></div></header><hr class="divider"/>
+  <header class="page-header"><div class="wrap"><div class="section-label">Signal · Sample issue</div><h1 class="page-title" style="max-width:900px">Why most copy fails <em>the second read</em></h1><p class="post-meta">Kieran Fielder · 4 min read</p></div></header><hr class="divider"/>
   <article class="post-wrap">
     <p>Anyone can write copy that survives the first read. The first read is fast, generous, half-skimmed on a phone — it forgives almost everything. The sale falls apart on the second read: the one where your prospect comes back an hour later, defences up, looking for a reason to say no.</p>
     <h2>The second read is a stress test</h2>
@@ -1020,9 +969,9 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
     <p>So when I edit, I do the second read on purpose. Same copy, next morning, phone in hand, pretending I'm busy and mildly annoyed — because that's exactly who's reading it.</p>
     <h2>Steal the checklist</h2>
     <p>Cut every claim you can't back within one sentence. Replace one adjective per paragraph with a fact. Read the call-to-action as if you've already been interrupted twice. If it still earns the click, ship it.</p>
-    <div class="post-cta"><p>Enjoyed this? The newsletter is this, weekly.</p><button class="sayhi" onclick="go('read')">Get the newsletter</button></div>
+    <div class="post-cta"><p>Enjoyed this? Signal is this, every week, free.</p><button class="sayhi" onclick="kfSignup(true)">Get Signal</button></div>
   </article>
-  <div class="next-strip"><div class="wrap"><div class="next-inner"><div><div class="next-label">Back to</div><div class="next-title-txt">The Blog</div></div><button class="next-arrow" onclick="go('blog')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button></div></div></div>
+  <div class="next-strip"><div class="wrap"><div class="next-inner"><div><div class="next-label">Back to</div><div class="next-title-txt">Signal issues</div></div><button class="next-arrow" onclick="go('blog')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button></div></div></div>
   <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
@@ -1048,212 +997,30 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
   <section class="nl-hero scroll-target" id="newsletter">
     <div class="wrap">
       <h1 class="nl-hero-title">SIGNAL</h1>
-      <p class="nl-topics">Systems, Psychology, Growth, Copy and Branding.</p>
-      <p class="nl-hero-copy">Written by Kieran Fielder, for founders, entrepreneurs and creative leaders who want their brand impossible to confuse with anyone else's.</p>
-      <p class="nl-hero-copy">Every week: one breakdown that turns what makes your brand different into a message people actually remember.</p>
+      <p class="nl-topics">SaaS growth. Brand growth.</p>
+      <p class="nl-hero-copy">Written by Kieran Fielder for SaaS founders and marketers who want their brand impossible to confuse with anyone else's.</p>
+      <p class="nl-hero-copy">Every week: one breakdown of how a SaaS brand grows, and what you can take from it for yours.</p>
       <form class="nl-form nl-hero-form" onsubmit="return subscribeNL(this)">
         <input class="nl-input" type="email" required autocomplete="email" placeholder="your@email.com" name="em" aria-label="Your email address"/>
         <input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"/>
-        <button class="nl-btn" type="submit">Receive Signal</button>
+        <button class="nl-btn" type="submit">Get Signal</button>
       </form>
       <p class="nl-status" style="max-width:520px;margin:12px auto 0" aria-live="polite"></p>
-      <p class="nl-note" style="max-width:560px;margin:16px auto 0">One email every week. Unsubscribe at any point if you don't get value.</p>
+      <p class="nl-note" style="max-width:560px;margin:16px auto 0">Free. One email every week. Unsubscribe any time.</p>
     </div>
   </section>
   <footer><div class="wrap"><div class="footer-flex"><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
 </div>
 
-<!-- CASE 2: Pulse Financials -->
-<div id="p-case-pulse" class="page">
-  <section class="case-hero2">
-    <div class="hero2-bg"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-hero-paint"/></svg><img src="images/pulse.jpg" alt="" onerror="this.remove()"/></div>
-    <div class="hero2-shade"></div>
-    <div class="wrap hero2-content">
-      <div class="breadcrumb crumb-light" style="margin-bottom:0"><button class="back-btn" style="margin-bottom:0" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>The Work</button><span class="bc-sep">/</span><span class="bc-cur">Case Study</span></div>
-      <h1 class="hero2-title">Pulse Financials <em>Launch Email</em></h1>
-      <div class="hero-tagstack">
-        <p class="hero2-sub-slim">A direct-response launch email that makes tax stress disappear.</p>
-        <div class="chip-row"><span class="chip chip-lead">Pulse Financials</span><span class="chip">Copywriting</span><span class="chip">Launch Email</span><span class="chip">Goal: Sign-ups</span></div>
-      </div>
-    </div>
-  </section>
-  <div class="case-body"><div class="wrap"><div class="case-layout"><div class="case-content">
-    <div class="case-section"><p class="kicker">Brief</p><h2 class="case-h2">Make the reader feel <em>understood</em></h2>
-      <p>Self-employed people passionate about their work but stressed about financial admin.</p>
-      <p>The email needed to make the reader feel understood, then position Pulse as the simple, stress-free solution.</p>
-      <p class="tone-line"><span class="tone-label">Tone</span><em>Empathetic · Confident · Human</em></p>
-    </div>
-    <svg class="flow-line" viewBox="0 0 26 64" width="26" height="64" aria-hidden="true"><path d="M13 0 V23" stroke="rgba(10,10,10,.7)" stroke-width="1.5"/><path d="M13 23 C13 26 7 28 6 30.5 C13 33 19.5 36 19.5 38.5 C19.5 40.5 14.5 40 13 41" stroke="#FF4D00" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 41 V64" stroke="rgba(10,10,10,.7)" stroke-width="1.5"/></svg>
-    <div class="case-section"><p class="kicker">The Email: In the Inbox</p>
-      <div class="mock-browser">
-        <div class="mock-bar"><span class="mock-dots"><span></span><span></span><span></span></span><span class="mock-url">mail.google.com/mail/u/0/#inbox</span></div>
-        <div class="mail">
-          <div class="mail-subject">Open before January 31st <span class="mail-tag">Inbox</span></div>
-          <div class="mail-row"><span class="mail-ava">P</span><div class="mail-from"><b>Pulse Financials</b> &lt;hello@pulsebank.com&gt;<br><span>to me</span></div><span class="mail-when">09:12</span></div>
-          <div class="mail-body"><p><strong>Hey [name],</strong></p><p>You did not start your business to become a dead-end professional in a boring job. You started it for passion. For freedom. Because you love the feeling when you have just made another sale.</p><p>But right now that feeling probably comes with knots in your stomach. Because every pound that hits your account gets mixed up with money for Costa trips, weekends away, and that loan from Grandma. And somewhere in your mind is the sinking feeling the tax man will want his cut.</p><p><strong>So we built Pulse.</strong> A new kind of digital bank built for people like you. When you open a Pulse Builder Account, you get a Pulse Pot. Tell it to save 20% for taxes. Every time a payment lands, Pulse automatically sweeps that 20% into your pot. When tax season rolls around, the money is just there.</p><p>Meet Sarah. A photographer in Columbus, Ohio. Before Pulse, she used spreadsheets and lay awake dreading tax time. Last year, with Pulse, she saved $4,000 automatically. Now it is her "peace of mind button."</p><p><strong>Our offer for you:</strong> When you open your Builder Account, we will include a complimentary 30-minute tax readiness call with one of our partner accountants. No pressure. No sales pitch. Just straight answers.</p><p><strong>Imagine a stress-free April.</strong> That feeling starts today. Go to pulsebank.com. Open your Builder Account in minutes. Give your future self some peace of mind.</p><p>James Keller, Founder, Pulse Financials</p><p><em>P.S. One account. One automatic sweep. Zero tax stress. That is Pulse.</em></p></div>
-        </div>
-      </div>
-    </div>
-    <svg class="flow-line" viewBox="0 0 26 64" width="26" height="64" aria-hidden="true"><path d="M13 0 V23" stroke="rgba(10,10,10,.7)" stroke-width="1.5"/><path d="M13 23 C13 26 7 28 6 30.5 C13 33 19.5 36 19.5 38.5 C19.5 40.5 14.5 40 13 41" stroke="#FF4D00" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 41 V64" stroke="rgba(10,10,10,.7)" stroke-width="1.5"/></svg>
-    <div class="case-section"><p class="kicker">Why it works</p>
-      <div class="why-item"><span class="why-n">01</span><div><h3 class="why-h">Identity-First Opening</h3><p>The question at the top immediately connects with deeper motivation. Because freelancers don't start for the admin. They start for freedom, passion, control. By naming that first, I built identity alignment before introducing any product.</p></div></div>
-      <div class="why-item"><span class="why-n">02</span><div><h3 class="why-h">Social Proof Without the Formality</h3><p>The Sarah story offers social proof without a formal testimonial, it's relatable, specific, and credible.</p></div></div>
-      <div class="why-item"><span class="why-n">03</span><div><h3 class="why-h">Ending on Relief, Not Features</h3><p>Circling back to the emotional opening leaves readers with a vision of relief, not a feature list.</p></div></div>
-    </div>
-  </div><aside class="case-sidebar"><div class="sidebar-block sidebar-cta"><div class="sidebar-label">Interested?</div><p class="sb-copy">If your product deserves an email like this, tell me about it.</p><button class="sayhi" onclick="go('sayhi')">Signal Audit</button></div></aside></div></div></div>
-  <div class="next-strip"><div class="wrap"><div class="next-inner"><div><div class="next-label">Back to</div><div class="next-title-txt">The Work</div></div><button class="next-arrow" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button></div></div></div>
-  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
-</div>
-
-<!-- CASE 3: Hyundai IONIQ 5 N -->
-<div id="p-case-hyundai" class="page">
-  <section class="case-hero2">
-    <div class="hero2-bg"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-hero-paint"/></svg><img src="images/hyundai.jpg" alt="" onerror="this.remove()"/></div>
-    <div class="hero2-shade"></div>
-    <div class="wrap hero2-content">
-      <div class="breadcrumb crumb-light" style="margin-bottom:0"><button class="back-btn" style="margin-bottom:0" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>The Work</button><span class="bc-sep">/</span><span class="bc-cur">Case Study</span></div>
-      <h1 class="hero2-title">Hyundai IONIQ 5 N <em>Product Feature Copy</em></h1>
-      <div class="hero-tagstack">
-        <p class="hero2-sub-slim">Product page copy for an electric car.</p>
-        <div class="chip-row"><span class="chip chip-lead">Hyundai</span><span class="chip">Copywriting</span><span class="chip">Product Copy</span></div>
-      </div>
-    </div>
-  </section>
-  <div class="case-body"><div class="wrap"><div class="case-layout"><div class="case-content">
-    <div class="case-section"><p class="kicker">Brief</p><h2 class="case-h2">Excite <em>and inform</em></h2>
-      <p>Product feature copy that sits between a spec sheet and a lifestyle ad.</p>
-      <p>Car enthusiasts want numbers; early EV adopters want cutting-edge tech. The copy had to excite and inform without tipping too far either direction.</p>
-      <p class="tone-line"><span class="tone-label">Tone</span><em>Confident · Cinematic · Precise</em></p>
-    </div>
-    <svg class="flow-line" viewBox="0 0 26 64" width="26" height="64" aria-hidden="true"><path d="M13 0 V23" stroke="rgba(10,10,10,.7)" stroke-width="1.5"/><path d="M13 23 C13 26 7 28 6 30.5 C13 33 19.5 36 19.5 38.5 C19.5 40.5 14.5 40 13 41" stroke="#FF4D00" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 41 V64" stroke="rgba(10,10,10,.7)" stroke-width="1.5"/></svg>
-    <div class="case-section"><p class="kicker">The Copy: On the Page</p>
-      <div class="mock-browser">
-        <div class="mock-bar"><span class="mock-dots"><span></span><span></span><span></span></span><span class="mock-url">hyundai.co.uk/models/ioniq-5-n</span></div>
-        <div class="site-head"><span class="site-logo">HYUNDAI</span><span class="site-nav"><span>Models</span><span>Electrified</span><span>N Performance</span><span>Configure</span></span></div>
-        <div class="mock-hero mock-hero-line"><svg viewBox="0 0 600 257" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <rect width="600" height="257" fill="#0A0A0A"/>
-          <ellipse cx="272" cy="225" rx="215" ry="7" fill="rgba(255,255,255,.05)"/>
-          <path d="M78 226 H522" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
-          <path d="M98 196 L94 168 L100 146 L170 130 L192 127 L246 102 L378 98 L410 100 L448 96 L444 105 L434 110 L447 160 L444 186 L434 196 L435 196 A 30 30 0 0 0 375 196 L190 196 A 30 30 0 0 0 130 196 L98 196 Z" fill="#FF4D00"/>
-          <path d="M104 148 L168 133" stroke="rgba(10,10,10,.3)" stroke-width="1.4"/>
-          <path d="M410 100 L444 105" stroke="rgba(10,10,10,.45)" stroke-width="1.5"/>
-          <path d="M204 125 L252 106 L374 101 L406 103 L428 112 L424 117 L206 126 Z" fill="#0A0A0A"/>
-          <path d="M290 121 L292 104 M358 118 L360 101" stroke="#FF4D00" stroke-width="3.5"/>
-          <path d="M262 128 L260 194 M338 124 L336 194" stroke="rgba(10,10,10,.35)" stroke-width="1.4"/>
-          <path d="M282 136 H296 M352 133 H366" stroke="#0A0A0A" stroke-width="2"/>
-          <path d="M96 186 H444 V196 H96 Z" fill="#0A0A0A"/>
-          <path d="M102 184 H438" stroke="#FFFFFF" stroke-width="2"/>
-          <rect x="100" y="152" width="7" height="7" fill="#FFFFFF"/><rect x="109" y="152" width="7" height="7" fill="#FFFFFF"/><rect x="118" y="152" width="7" height="7" fill="#FFFFFF"/>
-          <rect x="437" y="122" width="5" height="5" fill="#FFFFFF" opacity=".92"/><rect x="437" y="131" width="5" height="5" fill="#FFFFFF" opacity=".92"/>
-          <path d="M236 172 L242 184 M246 170 L252 182" stroke="#0A0A0A" stroke-width="2.4"/>
-          <path d="M208 120 L198 113 L210 110 Z" fill="#FF4D00"/>
-          <circle cx="160" cy="192" r="30" fill="#111111" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><circle cx="160" cy="192" r="17" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
-          <path d="M160 175 L160 209 M143.5 192 L176.5 192 M148 180 L172 204 M172 180 L148 204" stroke="#FFFFFF" stroke-width="1.2" opacity=".8"/>
-          <path d="M174 178 A 17 17 0 0 1 177 190" stroke="#FF4D00" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <circle cx="405" cy="192" r="30" fill="#111111" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><circle cx="405" cy="192" r="17" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
-          <path d="M405 175 L405 209 M388.5 192 L421.5 192 M393 180 L417 204 M417 180 L393 204" stroke="#FFFFFF" stroke-width="1.2" opacity=".8"/>
-          <path d="M419 178 A 17 17 0 0 1 422 190" stroke="#FF4D00" stroke-width="3" fill="none" stroke-linecap="round"/>
-        </svg><img class="car-orange" src="images/ioniq.png" alt="Hyundai IONIQ 5 N" onerror="this.remove()"/></div>
-        <div class="site-body">
-          <div class="mock-sub">Hyundai IONIQ 5 N</div>
-          <h3 class="mock-h1">Judge This Book By Its Cover. Pixelated, Powered, Potent.</h3>
-          <p class="mock-p">The Hyundai IONIQ 5 N is your all-access pass to the future of performance. Its pixelated design is a digital signature blending retro with cutting-edge.</p>
-          <p class="mock-p">This is a vehicle designed for the journey, offering a fully customizable driving experience where you command the steering weight, torque distribution and even the G-Force at leisure.</p>
-          <p class="mock-p">It is engineered for the destination, arriving with undeniable presence thanks to its aggressive stance, unique black N badge, and essential wing-spoiler. The freedom continues off the line, with its 800V high-performance architecture enabling a staggering 641 horsepower and ultra-fast charging.</p>
-          <p class="mock-p">Every detail serves a purpose. The front air intakes cooling the brakes ensure all speed, no overheating. The massive 21-inch forged aluminium wheels translate power into improved traction and cornering grip.</p>
-          <p class="mock-p">This is performance, perfected and packaged with breathtaking style. Discover the IONIQ 5 N, where every drive is a highlight reel.</p>
-        </div>
-      </div>
-    </div>
-    <svg class="flow-line" viewBox="0 0 26 64" width="26" height="64" aria-hidden="true"><path d="M13 0 V23" stroke="rgba(10,10,10,.7)" stroke-width="1.5"/><path d="M13 23 C13 26 7 28 6 30.5 C13 33 19.5 36 19.5 38.5 C19.5 40.5 14.5 40 13 41" stroke="#FF4D00" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 41 V64" stroke="rgba(10,10,10,.7)" stroke-width="1.5"/></svg>
-    <div class="case-section"><p class="kicker">Why it works</p>
-      <div class="why-item"><span class="why-n">01</span><div><h3 class="why-h">Desire First, Anchored Fast</h3><p>Car enthusiasts want the numbers, but they also want to feel something about the car. Confident, cinematic language builds the desire, then every emotional claim gets anchored with a concrete detail.</p></div></div>
-      <div class="why-item"><span class="why-n">02</span><div><h3 class="why-h">Structured Storytelling</h3><p>Journey → arrival → performance details. The reader is led through a narrative.</p></div></div>
-      <div class="why-item"><span class="why-n">03</span><div><h3 class="why-h">Purpose in Every Detail</h3><p>Every feature serves the promise. Nothing more. The close leaves you imagining the drive.</p></div></div>
-    </div>
-  </div><aside class="case-sidebar"><div class="sidebar-block sidebar-cta"><div class="sidebar-label">Interested?</div><p class="sb-copy">If your product deserves copy like this, tell me about it.</p><button class="sayhi" onclick="go('sayhi')">Signal Audit</button></div></aside></div></div></div>
-  <div class="next-strip"><div class="wrap"><div class="next-inner"><div><div class="next-label">Back to</div><div class="next-title-txt">The Work</div></div><button class="next-arrow" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button></div></div></div>
-  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
-</div>
-
-<!-- CASE 5: Vault Google Ad -->
-<div id="p-case-ad" class="page">
-  <section class="case-hero2">
-    <div class="hero2-bg"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-hero-paint"/></svg><img src="images/vault.jpg" alt="" onerror="this.remove()"/></div>
-    <div class="hero2-shade"></div>
-    <div class="wrap hero2-content">
-      <div class="breadcrumb crumb-light" style="margin-bottom:0"><button class="back-btn" style="margin-bottom:0" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>The Work</button><span class="bc-sep">/</span><span class="bc-cur">Case Study</span></div>
-      <h1 class="hero2-title">Vault Savings App <em>Google Ad</em></h1>
-      <div class="hero-tagstack">
-        <p class="hero2-sub-slim">A single search ad that turns reluctant savers into Vault users.</p>
-        <div class="chip-row"><span class="chip chip-lead">Vault</span><span class="chip">Copywriting</span><span class="chip">Google Search Ad</span><span class="chip">Goal: Downloads</span></div>
-      </div>
-    </div>
-  </section>
-  <div class="case-body"><div class="wrap"><div class="case-layout"><div class="case-content">
-    <div class="case-section"><p class="kicker">Brief</p><h2 class="case-h2">Make saving feel <em>invisible</em></h2>
-      <p>Vault is an automatic micro-savings app. The target audience is not disciplined investors; it is the person who wants to save but has never been able to stick to it.</p>
-      <p>The brief: write a Google Search Ad that removes psychological friction entirely. Do not sell saving. Sell the absence of effort.</p>
-      <p class="tone-line"><span class="tone-label">Tone</span><em>Casual · Conversational · Reassuring</em></p>
-    </div>
-    <svg class="flow-line" viewBox="0 0 26 64" width="26" height="64" aria-hidden="true"><path d="M13 0 V23" stroke="rgba(10,10,10,.7)" stroke-width="1.5"/><path d="M13 23 C13 26 7 28 6 30.5 C13 33 19.5 36 19.5 38.5 C19.5 40.5 14.5 40 13 41" stroke="#FF4D00" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 41 V64" stroke="rgba(10,10,10,.7)" stroke-width="1.5"/></svg>
-    <div class="case-section"><p class="kicker">The Ad: Live on Google</p>
-      <div class="mock-browser">
-        <div class="mock-bar"><span class="mock-dots"><span></span><span></span><span></span></span><span class="mock-url">google.com/search?q=automatic+savings+app</span></div>
-        <div class="serp">
-          <div class="g-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
-          <div class="g-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA0A6" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>automatic savings app</div>
-          <div class="g-sponsored">Sponsored</div>
-          <div class="g-ad-url"><span class="g-fav">V</span>vault.app <span style="color:#5F6368">› automatic-savings</span></div>
-          <span class="g-headline">Micro Saves — Major Goals | Save Without Noticing | Vault Automatic Savings</span>
-          <div class="g-desc">Instantly save money at the moment of transaction. You don't have to stress it. Micro-savings means you don't have to feel it sting at the end of the month. No big deal sacrifice.</div>
-          <div class="g-organic">
-            <div class="g-org-url">moneyguide.co.uk › apps</div>
-            <span class="g-headline" style="font-size:17px">10 Best Budgeting Apps in 2026 — Tested &amp; Ranked</span>
-            <div class="g-desc">We compared the leading savings and budgeting apps on fees, features and ease of use to find…</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <svg class="flow-line" viewBox="0 0 26 64" width="26" height="64" aria-hidden="true"><path d="M13 0 V23" stroke="rgba(10,10,10,.7)" stroke-width="1.5"/><path d="M13 23 C13 26 7 28 6 30.5 C13 33 19.5 36 19.5 38.5 C19.5 40.5 14.5 40 13 41" stroke="#FF4D00" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 41 V64" stroke="rgba(10,10,10,.7)" stroke-width="1.5"/></svg>
-    <div class="case-section"><p class="kicker">Why it works</p>
-      <div class="why-item"><span class="why-n">01</span><div><h3 class="why-h">Selling the Absence of Effort</h3><p>Most automatic savings apps double down on the technical aspects: the simplicity, the uniformity, the ease. This ad goes for the real human frustration instead, the muddle of motivation and discipline behind every abandoned savings goal. That is the desire behind the search.</p></div></div>
-      <div class="why-item"><span class="why-n">02</span><div><h3 class="why-h">Reassure, Don't Educate</h3><p>The audience does not want to think about saving. They want to think about literally anything else. Most financial copy tries to educate; this ad reassures: you do not have to become a different person to save money. You just need a system that works while you are not paying attention.</p></div></div>
-      <div class="why-item"><span class="why-n">03</span><div><h3 class="why-h">The Killer Line</h3><p>"No big deal sacrifice" is the killer line. It reframes saving as effortless. Not a lifestyle overhaul. The phrase frames saving as an immediate possibility.</p></div></div>
-    </div>
-  </div><aside class="case-sidebar"><div class="sidebar-block sidebar-cta"><div class="sidebar-label">Interested?</div><p class="sb-copy">If your product deserves an ad like this, tell me about it.</p><button class="sayhi" onclick="go('sayhi')">Signal Audit</button></div></aside></div></div></div>
-  <div class="next-strip"><div class="wrap"><div class="next-inner"><div><div class="next-label">Back to</div><div class="next-title-txt">The Work</div></div><button class="next-arrow" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button></div></div></div>
-  <footer><div class="seam seam-white"></div><div class="wrap"><div class="footer-flex footer-flex-stack"><div class="f-right"><h2 class="f-cta">Great to hear<br>from <span class="lt-u">you<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 Q100 23 194 8" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h2><button class="sayhi sayhi-orange" onclick="go('sayhi')">Signal Audit</button></div><div class="f-left"><span class="footer-sig">Kieran Fielder</span><p class="footer-copy">© 2026 Kieran Fielder. All rights reserved. <a class="footer-legal-link" href="#" onclick="go('privacy');return false;">Privacy</a></p><p class="footer-keys">Press / to jump around, or G for the grid.</p></div></div></div></footer>
-</div>
-
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-<symbol id="art-hero-paint" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0A0A0A"/><g><ellipse cx="90" cy="80" rx="150" ry="75" fill="#1E1E1E" opacity=".95"/><ellipse cx="330" cy="90" rx="140" ry="70" fill="#2B140A" opacity=".8"/><ellipse cx="320" cy="330" rx="150" ry="80" fill="#191919" opacity=".95"/><ellipse cx="80" cy="330" rx="140" ry="75" fill="#301409" opacity=".7"/><ellipse cx="210" cy="200" rx="180" ry="100" fill="#151515" opacity=".9"/><ellipse cx="260" cy="150" rx="90" ry="45" fill="#3A1A0B" opacity=".5"/></g></symbol>
-<symbol id="art-yt" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0A0A0A"/><g><ellipse cx="320" cy="90" rx="150" ry="70" fill="#FF6E30" opacity="0.14"/><ellipse cx="80" cy="330" rx="150" ry="75" fill="#FFFFFF" opacity="0.06"/></g><rect x="14" y="14" width="372" height="372" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.7"/><text x="200" y="218" text-anchor="middle" font-family="'Poppins',sans-serif" font-style="italic" font-weight="500" font-size="94" fill="#FFFFFF">Script.</text><path d="M112 252 Q200 266 288 248" stroke="#FF4D00" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="art-pulse" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FFFFFF"/><g><ellipse cx="330" cy="80" rx="150" ry="70" fill="#FF4D00" opacity="0.08"/><ellipse cx="70" cy="340" rx="150" ry="75" fill="#FF4D00" opacity="0.06"/></g><rect x="14" y="14" width="372" height="372" fill="none" stroke="#0A0A0A" stroke-width="1.5" opacity="1"/><text x="200" y="218" text-anchor="middle" font-family="'Poppins',sans-serif" font-style="italic" font-weight="500" font-size="94" fill="#0A0A0A">Email.</text><path d="M118 252 Q200 264 282 247" stroke="#FF4D00" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="art-hyundai" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FF4D00"/><g><ellipse cx="320" cy="90" rx="150" ry="75" fill="#FFFFFF" opacity="0.13"/><ellipse cx="90" cy="330" rx="150" ry="75" fill="#0A0A0A" opacity="0.11"/></g><rect x="14" y="14" width="372" height="372" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.85"/><text x="200" y="218" text-anchor="middle" font-family="'Poppins',sans-serif" font-style="italic" font-weight="500" font-size="94" fill="#FFFFFF">Product.</text><path d="M108 252 Q200 267 292 249" stroke="#0A0A0A" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="art-wholesaler" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FFFFFF"/><g><ellipse cx="310" cy="320" rx="155" ry="75" fill="#FF4D00" opacity="0.08"/><ellipse cx="90" cy="80" rx="145" ry="70" fill="#FF4D00" opacity="0.055"/></g><rect x="14" y="14" width="372" height="372" fill="none" stroke="#0A0A0A" stroke-width="1.5" opacity="1"/><text x="200" y="218" text-anchor="middle" font-family="'Poppins',sans-serif" font-style="italic" font-weight="500" font-size="94" fill="#0A0A0A">Story.</text><path d="M120 252 Q200 263 280 248" stroke="#FF4D00" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="art-vault" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0A0A0A"/><g><ellipse cx="90" cy="90" rx="145" ry="70" fill="#FF6E30" opacity="0.13"/><ellipse cx="320" cy="330" rx="155" ry="75" fill="#FFFFFF" opacity="0.055"/></g><rect x="14" y="14" width="372" height="372" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.7"/><text x="200" y="218" text-anchor="middle" font-family="'Poppins',sans-serif" font-style="italic" font-weight="500" font-size="94" fill="#FFFFFF">Ad.</text><path d="M136 252 Q200 264 264 248" stroke="#FF4D00" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="art-brief" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FF4D00"/><g><ellipse cx="320" cy="90" rx="150" ry="75" fill="#FFFFFF" opacity="0.13"/><ellipse cx="90" cy="330" rx="150" ry="75" fill="#0A0A0A" opacity="0.11"/></g><text x="200" y="218" text-anchor="middle" font-family="'Poppins',sans-serif" font-style="italic" font-weight="500" font-size="94" fill="#FFFFFF">Yours?</text><path d="M124 252 Q200 265 276 248" stroke="#0A0A0A" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="art-svc-strategy" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FFFFFF"/><g><ellipse cx="320" cy="90" rx="145" ry="70" fill="#FF4D00" opacity=".06"/><ellipse cx="80" cy="330" rx="140" ry="70" fill="#FF4D00" opacity=".045"/></g><rect x="14" y="14" width="372" height="372" fill="none" stroke="#0A0A0A" stroke-width="1.5"/><g stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" fill="none"><line x1="96" y1="312" x2="330" y2="312"/><line x1="112" y1="96" x2="112" y2="328"/><path d="M322 306 L332 312 L322 318"/><path d="M106 104 L112 94 L118 104"/></g><g fill="#C9C9C9"><circle cx="176" cy="252" r="5"/><circle cx="214" cy="272" r="5"/><circle cx="252" cy="216" r="5"/><circle cx="166" cy="186" r="5"/></g><circle cx="276" cy="152" r="11" fill="#FF4D00"/><circle cx="276" cy="152" r="22" fill="none" stroke="#0A0A0A" stroke-width="2.5"/></symbol>
-<symbol id="art-svc-copy" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FFFFFF"/><g><ellipse cx="320" cy="90" rx="145" ry="70" fill="#FF4D00" opacity=".06"/><ellipse cx="80" cy="330" rx="140" ry="70" fill="#FF4D00" opacity=".045"/></g><rect x="14" y="14" width="372" height="372" fill="none" stroke="#0A0A0A" stroke-width="1.5"/><rect x="148" y="102" width="150" height="196" fill="none" stroke="#0A0A0A" stroke-width="2" opacity=".35"/><rect x="122" y="122" width="150" height="196" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.5"/><rect x="140" y="140" width="60" height="42" fill="none" stroke="#0A0A0A" stroke-width="2"/><line x1="140" y1="182" x2="200" y2="140" stroke="#0A0A0A" stroke-width="1.5" opacity=".6"/><g stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round"><line x1="212" y1="150" x2="254" y2="150"/><line x1="212" y1="164" x2="248" y2="164"/></g><g stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round"><line x1="140" y1="204" x2="254" y2="204"/><line x1="140" y1="220" x2="244" y2="220"/><line x1="140" y1="236" x2="252" y2="236"/><line x1="140" y1="268" x2="236" y2="268"/><line x1="140" y1="284" x2="248" y2="284"/></g><path d="M140 252 Q196 258 252 250" stroke="#FF4D00" stroke-width="4.5" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="art-svc-growth" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FFFFFF"/><g><ellipse cx="320" cy="90" rx="145" ry="70" fill="#FF4D00" opacity=".06"/><ellipse cx="80" cy="330" rx="140" ry="70" fill="#FF4D00" opacity=".045"/></g><rect x="14" y="14" width="372" height="372" fill="none" stroke="#0A0A0A" stroke-width="1.5"/><line x1="84" y1="318" x2="330" y2="318" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round"/><path d="M92 300 C150 298 172 250 212 216" stroke="#0A0A0A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M212 216 C248 186 262 156 296 124" stroke="#FF4D00" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M274 122 L298 122 L292 146" stroke="#FF4D00" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="art-svc-ai" viewBox="0 0 400 400"><rect width="400" height="400" fill="#FFFFFF"/><g><ellipse cx="320" cy="90" rx="145" ry="70" fill="#FF4D00" opacity=".06"/><ellipse cx="80" cy="330" rx="140" ry="70" fill="#FF4D00" opacity=".045"/></g><rect x="14" y="14" width="372" height="372" fill="none" stroke="#0A0A0A" stroke-width="1.5"/><g stroke="#0A0A0A" stroke-width="2" opacity=".75"><line x1="124" y1="152" x2="184" y2="112"/><line x1="184" y1="112" x2="258" y2="142"/><line x1="258" y1="142" x2="298" y2="222"/><line x1="298" y1="222" x2="232" y2="268"/><line x1="232" y1="268" x2="142" y2="258"/><line x1="142" y1="258" x2="124" y2="152"/><line x1="184" y1="112" x2="232" y2="268"/></g><g fill="#0A0A0A"><circle cx="124" cy="152" r="6"/><circle cx="184" cy="112" r="6"/><circle cx="298" cy="222" r="6"/><circle cx="232" cy="268" r="6"/><circle cx="142" cy="258" r="6"/></g><circle cx="258" cy="142" r="8" fill="#FF4D00"/><circle cx="258" cy="142" r="16" fill="none" stroke="#FF4D00" stroke-width="2.5"/><g stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round"><line x1="312" y1="102" x2="312" y2="122"/><line x1="302" y1="112" x2="322" y2="112"/></g></symbol><symbol id="art-w-yt" viewBox="0 0 600 400"><rect width="600" height="400" fill="#0A0A0A"/><g><ellipse cx="500" cy="85" rx="190" ry="80" fill="#FF6E30" opacity="0.14"/><ellipse cx="110" cy="330" rx="180" ry="80" fill="#FFFFFF" opacity="0.06"/></g><rect x="14" y="14" width="572" height="372" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.7"/><text x="300" y="222" text-anchor="middle" font-family="'Poppins',sans-serif" font-style="italic" font-weight="500" font-size="118" fill="#FFFFFF">Script.</text><path d="M186 262 Q300 278 414 258" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></symbol><symbol id="art-w-pulse" viewBox="0 0 600 400"><rect width="600" height="400" fill="#FFFFFF"/><g><ellipse cx="510" cy="80" rx="185" ry="80" fill="#FF4D00" opacity="0.08"/><ellipse cx="95" cy="335" rx="175" ry="80" fill="#FF4D00" opacity="0.06"/></g><rect x="14" y="14" width="572" height="372" fill="none" stroke="#0A0A0A" stroke-width="1.5" opacity="1"/><text x="300" y="222" text-anchor="middle" font-family="'Poppins',sans-serif" font-style="italic" font-weight="500" font-size="118" fill="#0A0A0A">Email.</text><path d="M192 262 Q300 276 408 258" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></symbol><symbol id="art-w-hyundai" viewBox="0 0 600 400"><rect width="600" height="400" fill="#FF4D00"/><g><ellipse cx="500" cy="90" rx="185" ry="80" fill="#FFFFFF" opacity="0.13"/><ellipse cx="110" cy="330" rx="180" ry="80" fill="#0A0A0A" opacity="0.11"/></g><rect x="14" y="14" width="572" height="372" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.85"/><text x="300" y="222" text-anchor="middle" font-family="'Poppins',sans-serif" font-style="italic" font-weight="500" font-size="118" fill="#FFFFFF">Product.</text><path d="M176 262 Q300 280 424 259" stroke="#0A0A0A" stroke-width="7" fill="none" stroke-linecap="round"/></symbol><symbol id="art-w-wholesaler" viewBox="0 0 600 400"><rect width="600" height="400" fill="#FFFFFF"/><g><ellipse cx="490" cy="325" rx="190" ry="80" fill="#FF4D00" opacity="0.08"/><ellipse cx="110" cy="85" rx="175" ry="75" fill="#FF4D00" opacity="0.055"/></g><rect x="14" y="14" width="572" height="372" fill="none" stroke="#0A0A0A" stroke-width="1.5" opacity="1"/><text x="300" y="222" text-anchor="middle" font-family="'Poppins',sans-serif" font-style="italic" font-weight="500" font-size="118" fill="#0A0A0A">Story.</text><path d="M196 262 Q300 275 404 258" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></symbol><symbol id="art-w-vault" viewBox="0 0 600 400"><rect width="600" height="400" fill="#0A0A0A"/><g><ellipse cx="110" cy="85" rx="175" ry="75" fill="#FF6E30" opacity="0.13"/><ellipse cx="500" cy="330" rx="190" ry="80" fill="#FFFFFF" opacity="0.055"/></g><rect x="14" y="14" width="572" height="372" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.7"/><text x="300" y="222" text-anchor="middle" font-family="'Poppins',sans-serif" font-style="italic" font-weight="500" font-size="118" fill="#FFFFFF">Ad.</text><path d="M226 262 Q300 274 374 258" stroke="#FF4D00" stroke-width="7" fill="none" stroke-linecap="round"/></symbol><symbol id="art-w-brief" viewBox="0 0 600 400"><rect width="600" height="400" fill="#FF4D00"/><g><ellipse cx="500" cy="90" rx="185" ry="80" fill="#FFFFFF" opacity="0.13"/><ellipse cx="110" cy="330" rx="180" ry="80" fill="#0A0A0A" opacity="0.11"/></g><text x="300" y="222" text-anchor="middle" font-family="'Poppins',sans-serif" font-style="italic" font-weight="500" font-size="118" fill="#FFFFFF">Yours?</text><path d="M204 262 Q300 277 396 258" stroke="#0A0A0A" stroke-width="7" fill="none" stroke-linecap="round"/></symbol>
-</svg>
 
 <script>
-const PAGES = ['home','work','services','blog','read','sayhi','post-sample','privacy','case-ad','case-pulse','case-hyundai'];
-const WORKISH = ['work','case-ad','case-pulse','case-hyundai'];
+const PAGES = ['home','blog','read','sayhi','post-sample','privacy'];
 
 function go(id, anchorId) {
+  if (!PAGES.includes(id)) { id = 'home'; anchorId = undefined; } // old links (work, services, case studies) land home
   PAGES.forEach(p => { const el = document.getElementById('p-'+p); if(el){ el.classList.remove('active','visible'); el.style.display = ''; } });
   document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
-  const nbWork = document.getElementById('nb-work');
-  const nbAbout = document.getElementById('nb-about');
-  const nbBlog = document.getElementById('nb-blog');
   const nbAudit = document.getElementById('nb-audit');
-  if(nbWork && WORKISH.includes(id)) nbWork.classList.add('active');
-  if(nbAbout && id === 'home' && anchorId === 'about') nbAbout.classList.add('active');
-  if(nbBlog && (id === 'blog' || id === 'post-sample')) nbBlog.classList.add('active');
   if(nbAudit && id === 'sayhi') nbAudit.classList.add('active');
   const navEl = document.querySelector('nav');
   if(navEl) { if(id === 'home') { navEl.classList.remove('nav-visible'); } else { navEl.classList.add('nav-visible'); } }
@@ -1867,15 +1634,12 @@ go('home');
   // Quick jump
   const ITEMS = [
     { label: 'Home', keys: 'start main landing', run: () => go('home') },
-    { label: 'About Kieran', keys: 'bio who brand copywriter', run: () => go('home', 'about') },
+    { label: 'About the writer', keys: 'bio who kieran writer', run: () => go('home', 'about') },
     { label: 'What is Signal', keys: 'framework positioning psychology creative growth', run: () => go('home', 'signal-explain') },
-    { label: 'The Work', keys: 'portfolio case studies projects', run: () => go('work') },
-    { label: 'Case: Pulse Financials', keys: 'launch email fintech', run: () => go('case-pulse') },
-    { label: 'Case: Hyundai IONIQ 5 N', keys: 'product copy car', run: () => go('case-hyundai') },
-    { label: 'Case: Vault Savings', keys: 'google ad app', run: () => go('case-ad') },
-    { label: 'Services', keys: 'brand strategy product copy content growth', run: () => go('services') },
-    { label: 'Blog', keys: 'writing posts articles copy', run: () => go('blog') },
-    { label: 'Signal newsletter', keys: 'subscribe email weekly receive', run: () => go('read') },
+    { label: 'Signal issues', keys: 'archive posts blog read issue', run: () => go('blog') },
+    { label: 'Sample issue', keys: 'example read second copy', run: () => go('post-sample') },
+    { label: 'Get Signal, free', keys: 'subscribe email newsletter weekly sign up join', run: () => kfSignup(true) },
+    { label: 'The newsletter page', keys: 'signal newsletter subscribe about', run: () => go('read') },
     { label: 'Signal Audit', keys: 'audit diagnostic score test', run: () => go('sayhi') },
     { label: 'Privacy', keys: 'data legal analytics cookies', run: () => go('privacy') },
     { label: 'Toggle grid', keys: 'grid layout columns guides', hint: 'G', run: () => setGrid(!document.body.classList.contains('grid-on')) },
@@ -1976,7 +1740,7 @@ go('home');
 (function () {
   const meta = document.getElementById('theme-color');
   const HOME = [['hero', '#FF4D00'], ['signal-explain', '#0A0A0A'], ['signal-teaser', '#0A0A0A'], ['about', '#FFFFFF'], ['contact', '#0A0A0A']];
-  const PAGE = { work: '#0A0A0A', services: '#FFFFFF', blog: '#FFFFFF', read: '#0A0A0A', sayhi: '#FFFFFF', privacy: '#FFFFFF', 'case-ad': '#0A0A0A', 'case-pulse': '#0A0A0A', 'case-hyundai': '#0A0A0A', 'post-sample': '#FFFFFF' };
+  const PAGE = { blog: '#FFFFFF', read: '#0A0A0A', sayhi: '#FFFFFF', privacy: '#FFFFFF', 'post-sample': '#FFFFFF' };
   let current = '';
   const paintTone = () => {
     if (!meta) return;
@@ -2070,32 +1834,55 @@ go('home');
   update();
 })();
 
-// Phone tab bar: light up the tab for the page being read, and tick on tap.
+// Bottom bar. On the home hero it is the Signal sign-up (without raising the keyboard); scroll past the hero, or open
+// another page, and it becomes the navigation. Signal opens the sign-up again at any time; the cross closes it for the
+// visit. After a sign-up it stays as navigation (remembered on this device).
 (function () {
   const bar = document.querySelector('.tabbar');
   if (!bar) return;
   const tabs = Array.from(bar.querySelectorAll('.tab'));
-  const key = (id) => (id === 'p-home' ? 'home' : id === 'p-work' || id.startsWith('p-case') ? 'work' : id === 'p-read' ? 'read' : '');
+  const input = bar.querySelector('.tb-input'), status = bar.querySelector('.tb-status');
+  const hero = document.getElementById('hero');
+  const KEYS = { 'p-home': 'home', 'p-blog': 'issues', 'p-post-sample': 'issues', 'p-sayhi': 'audit', 'p-read': 'signal' };
+  let manual = false, dismissed = false, subscribed = false;
+  try { subscribed = localStorage.getItem('kf-subscribed') === '1'; } catch (e) {}
+  const set = (on) => {
+    bar.classList.toggle('signup', on);
+    bar.classList.toggle('manual', on && manual);
+    if (!on && document.activeElement === input) input.blur();
+  };
   const paint = () => {
     const page = document.querySelector('.page.active');
-    const k = page ? key(page.id) : '';
+    const k = page ? KEYS[page.id] || '' : '';
     tabs.forEach((t) => { const on = t.dataset.tab === k; t.classList.toggle('on', on); if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   };
-  const mo = new MutationObserver(paint);
-  document.querySelectorAll('.page').forEach((p) => mo.observe(p, { attributes: true, attributeFilter: ['class'] }));
-  // Sign-up in the bar: Signal (or the hero button on phones) turns the bar into the newsletter field.
-  const input = bar.querySelector('.tb-input'), status = bar.querySelector('.tb-status');
-  window.kfSignup = (on) => {
-    bar.classList.toggle('signup', on);
-    document.body.classList.toggle('signup-open', on); // the hero button steps back while the bar is the sign-up
-    if (on) setTimeout(() => input.focus(), 60); else input.blur();
+  const auto = () => {
+    if (manual || document.activeElement === input) return;
+    const page = document.querySelector('.page.active');
+    const onHero = !!(page && page.id === 'p-home' && hero && scrollY < hero.offsetHeight * 0.45);
+    set(onHero && !subscribed && !dismissed);
   };
-  window.kfNewsletter = () => { if (getComputedStyle(bar).display !== 'none') kfSignup(true); else go('read'); };
+  window.kfSignup = (on) => {
+    manual = !!on;
+    if (!on) { dismissed = true; set(false); return; }
+    set(true);
+    setTimeout(() => input.focus(), 60);
+  };
+  window.kfNewsletter = () => kfSignup(true);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('signup')) kfSignup(false); });
-  new MutationObserver(() => { if (status.classList.contains('is-success')) setTimeout(() => kfSignup(false), 3200); })
-    .observe(status, { attributes: true, attributeFilter: ['class'] });
-  bar.addEventListener('click', () => { if (navigator.vibrate) navigator.vibrate(8); });
+  new MutationObserver(() => {
+    if (!status.classList.contains('is-success')) return;
+    subscribed = true;
+    try { localStorage.setItem('kf-subscribed', '1'); } catch (e) {}
+    setTimeout(() => { manual = false; set(false); auto(); }, 3200);
+  }).observe(status, { attributes: true, attributeFilter: ['class'] });
+  const mo = new MutationObserver(() => { manual = false; paint(); auto(); });
+  document.querySelectorAll('.page').forEach((pg) => mo.observe(pg, { attributes: true, attributeFilter: ['class'] }));
+  let ticking = false;
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; auto(); }); } }, { passive: true });
+  bar.addEventListener('click', (e) => { if (e.target.closest('.tab') && navigator.vibrate) navigator.vibrate(8); });
   paint();
+  auto();
 })();
 
 // Signal rail (laptop): a second set of the four cards follows the first, so the row can drift past forever
