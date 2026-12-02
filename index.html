@@ -630,38 +630,22 @@ input,textarea{caret-color:var(--orange)}
    out before the first words. No specks and no motion. The script matches the size and position the hero uses. */
 .seam-tex{position:absolute;top:0;left:0;right:0;height:100px;z-index:1;pointer-events:none;opacity:.22;background:url("images/texture-streaks.svg") repeat-y;background-size:var(--tex-w,1440px) var(--tex-h,900px);background-position:var(--tex-x,center) var(--tex-y,0px);-webkit-mask-image:linear-gradient(#000 0%,#000 35%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 35%,transparent 100%)}
 footer .seam-tex{height:72px}
-/* HERO SIGN-UP. An ink capsule under the hero button: email in, orange Subscribe, and a white ring while typing.
-   It arrives just after the button, and uses the site's newsletter sign-up (subscribeNL). */
-.hb-form{position:relative;z-index:2;display:flex;align-items:center;gap:6px;width:min(460px,100%);margin-top:18px;padding:6px 6px 6px 24px;background:rgba(10,10,10,.92);border:1px solid rgba(255,255,255,.16);border-radius:999px;box-shadow:0 14px 34px rgba(10,10,10,.28);opacity:0;transform:translateY(14px);transition:opacity .3s ease-out 1s,transform .5s cubic-bezier(.34,1.56,.64,1) 1s,border-color .2s,box-shadow .2s}
-.hb-form:focus-within{border-color:rgba(255,255,255,.6);box-shadow:0 0 0 4px rgba(255,255,255,.2),0 14px 34px rgba(10,10,10,.28)}
-.hb-form-input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font:500 16px/1.2 'DM Sans',sans-serif;padding:12px 0}
-.hb-form-input::placeholder{color:rgba(255,255,255,.5)}
-.hb-form-btn{flex-shrink:0;border:0;border-radius:999px;background:var(--orange);color:var(--ink);padding:15px 24px;font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .2s}
-.hb-form-btn:hover{background:#fff;transform:translateY(-1px)}
-.hb-form-btn:disabled{opacity:.6;cursor:default}
-.hb-form-status{position:relative;z-index:2;margin:12px 0 0;color:var(--ink);font-weight:600}
-.hb-form-status.is-success,.hb-form-status.is-error{color:var(--ink)}
-.hb-form-fine{position:relative;z-index:2;margin:10px 0 0;font:500 12px/1.4 'DM Sans',sans-serif;color:rgba(10,10,10,.75);opacity:0;transition:opacity .4s ease-out 1.1s}
-#hero.hb3-in .hb-form{opacity:1;transform:none}
-#hero.hb3-in .hb-form-fine{opacity:1}
-@media (max-width:640px) and (max-aspect-ratio:1/1){.hb-form{margin-top:14px}}
-@media (prefers-reduced-motion:reduce){.hb-form,.hb-form-fine{opacity:1!important;transform:none!important;transition:none!important}}
-/* SIGNAL CAROUSEL (laptop). The four cards scroll sideways and snap, full width, with arrows and a position line.
-   Drag with a mouse, swipe on a trackpad. Phones keep the stacking cards. */
-.se-cnav{display:none}
+/* SIGNAL RAIL (laptop). The four cards drift past in an endless loop and fade out at both edges; hover to pause.
+   No scrollbar, no clicking. Phones keep the stacking cards; with reduced motion the cards sit still in a row. */
+.se-clone{display:none}
 @media (min-width:641px){
   .se-framework{max-width:none;width:100vw;margin-left:calc(50% - 50vw)}
-  .se-framework-grid{--cpad:max(24px,calc(50vw - 560px));display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--cpad);padding:10px var(--cpad) 34px;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
-  .se-framework-grid::-webkit-scrollbar{display:none}
-  .se-framework-grid.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
-  .se-framework-item{flex:0 0 min(380px,40vw);scroll-snap-align:start;box-shadow:0 18px 30px rgba(0,0,0,.4)}
-  .se-cnav{display:flex;align-items:center;gap:12px;padding:0 max(24px,calc(50vw - 560px))}
-  .se-ctrack{position:relative;flex:1;height:2px;margin-right:12px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
-  .se-cfill{position:absolute;top:0;bottom:0;left:0;width:40%;background:var(--orange);border-radius:2px}
-  .se-cbtn{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:none;color:#fff;cursor:pointer;transition:background .2s,color .2s,border-color .2s,opacity .2s}
-  .se-cbtn svg{width:20px;height:20px}
-  .se-cbtn:hover:not(:disabled){background:var(--orange);border-color:var(--orange);color:var(--ink)}
-  .se-cbtn:disabled{opacity:.3;cursor:default}
+  .se-rail{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+  .se-framework-grid{display:flex;width:max-content;gap:20px;padding:10px 0 40px;animation:seRail 48s linear infinite}
+  .se-rail:hover .se-framework-grid{animation-play-state:paused}
+  .se-framework-item{flex:0 0 360px;opacity:1!important;transform:none!important;box-shadow:0 18px 30px rgba(0,0,0,.4)}
+  .se-clone{display:block}
+}
+@keyframes seRail{to{transform:translateX(calc(-50% - 10px))}}
+@media (min-width:641px) and (prefers-reduced-motion:reduce){
+  .se-framework-grid{animation:none;width:auto;flex-wrap:wrap;justify-content:center;padding:10px 24px 40px}
+  .se-rail{-webkit-mask-image:none;mask-image:none}
+  .se-clone{display:none}
 }
 /* BLUR REVEAL. Statement lines come into focus word by word as they scroll up the screen (set by the script). */
 .br-w{display:inline-block}
@@ -678,6 +662,62 @@ footer .seam-tex{height:72px}
   footer{padding-bottom:150px!important}
 }
 @media (hover:none),(pointer:coarse){.cmdk-foot{display:none}}
+/* EXPLORE MENU. A pill in the top bar opens a floating card of pages, with Jump (the / panel) at the foot. */
+.nav-burger{display:none}
+.nav-explore{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04);color:#fff;font:600 14px/1 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s,color .2s}
+.nav-explore svg{width:16px;height:16px;transition:transform .25s ease}
+.nav-explore:hover,.nav-explore[aria-expanded="true"]{border-color:var(--orange);color:var(--orange);background:rgba(255,77,0,.1)}
+.nav-explore[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mobile-menu{top:76px;left:auto;right:max(24px,calc((100vw - 1200px) / 2 + 48px));width:min(320px,calc(100vw - 32px));padding:10px 8px;background:#121212;border:1px solid rgba(255,255,255,.1);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.5);transform-origin:top right}
+.mobile-menu.open{animation:mmIn .22s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes mmIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.mm-label{margin:8px 16px 6px;font:500 13px/1.2 'DM Sans',sans-serif;color:rgba(255,255,255,.5)}
+.mobile-menu button{border:0;border-radius:12px;padding:13px 16px;width:100%;text-align:left;font:500 18px/1.25 'DM Sans',sans-serif;letter-spacing:0;text-transform:none;color:#fff;transition:background .15s,color .15s}
+.mobile-menu button:hover{background:rgba(255,255,255,.06)}
+.mm-rule{height:1px;margin:8px 10px;background:rgba(255,255,255,.1)}
+.mobile-menu .mm-jump{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.85)}
+.mm-jump svg{width:20px;height:20px;flex-shrink:0}
+.mm-jump kbd{margin-left:auto;font:700 12px/1 'DM Sans',sans-serif;opacity:.6}
+@media (max-width:1024px){.mobile-menu{right:16px}}
+@media (hover:none),(pointer:coarse){.mm-jump kbd{display:none}}
+@media (max-width:480px){
+  .nav-explore{height:36px;padding:0 10px 0 12px;font-size:13px;gap:4px}.nav-explore svg{width:14px;height:14px}
+  /* Phones: the name sits as a two-line wordmark, with room before the buttons. */
+  nav .wrap{gap:12px}
+  .nav-right{gap:10px}
+  .nav-logo{font-size:13px;line-height:1.08;letter-spacing:.12em;text-align:left;padding:0;flex-shrink:1;min-width:0}
+  .nav-links button.nav-signal .nav-signal-dot{display:none}
+}
+@media (prefers-reduced-motion:reduce){.mobile-menu.open{animation:none}}
+/* SIGN-UP IN THE TAB BAR (phones). Signal, or the hero button, turns the bar into the newsletter field. */
+.tb-form,.tb-cap,.tb-status{display:none}
+@media (max-width:700px){
+  .tabbar.signup{border-color:rgba(255,77,0,.6);box-shadow:0 0 0 4px rgba(255,77,0,.15),0 14px 40px rgba(0,0,0,.35)}
+  .tabbar.signup .tab{display:none}
+  .tabbar.signup .tb-form{display:flex;flex:1;align-items:center;gap:6px;animation:tbIn .28s cubic-bezier(.2,.9,.3,1.1)}
+  .tb-input{flex:1;min-width:0;height:52px;padding:0 6px 0 14px;background:none;border:0;outline:none;color:#fff;font:500 16px/1.2 'DM Sans',sans-serif}
+  .tb-input::placeholder{color:rgba(255,255,255,.5)}
+  .tb-go{height:48px;padding:0 20px;border:0;border-radius:16px;background:var(--orange);color:var(--ink);font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .tb-go:disabled{opacity:.6}
+  .tb-x{width:40px;height:48px;display:grid;place-items:center;border:0;background:none;color:rgba(255,255,255,.6);cursor:pointer}
+  .tb-x svg{width:18px;height:18px}
+  .tb-cap,.tb-status{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 48px);margin:0;padding:8px 14px;border-radius:14px;background:rgba(10,10,10,.92);color:#fff;font:600 12px/1.4 'DM Sans',sans-serif;text-align:center}
+  .tabbar.signup .tb-cap{display:block}
+  .tabbar.signup .tb-status:not(:empty){display:block}
+  .tabbar:has(.tb-status:not(:empty)) .tb-cap{display:none}
+  .tb-status.is-success{color:#fff}
+  .tb-status.is-error{color:#FF9A8A}
+}
+.signup-open #hero .hb-signup-btn.hb3-cta{opacity:0!important;transform:translateY(10px) scale(.96)!important;pointer-events:none;transition:opacity .25s ease,transform .25s ease!important;transition-delay:0s!important}
+@keyframes tbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* NEWSLETTER PAGE (phones). Compact, so the sign-up sits inside the first screen, above the tab bar. */
+@media (max-width:640px){
+  .nl-hero{min-height:0;align-items:flex-start;padding:36px 0 56px}
+  .nl-hero-title{font-size:56px;margin-bottom:16px}
+  .nl-topics{margin-bottom:14px}
+  .nl-hero-copy{font-size:15px;line-height:1.6;margin-bottom:10px}
+  .nl-hero-form{margin-top:22px}
+}
 </style>
 
 <!-- Analytics (GA4) -->
@@ -699,16 +739,20 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       <ul class="nav-links">
         <li><button id="nb-audit" class="nav-signal" onclick="go('sayhi')"><span class="nav-signal-dot"></span>Signal Audit</button></li>
       </ul>
-      <button class="nav-burger" aria-label="Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      <button class="nav-explore" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu()"><span>Explore</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
   </div>
 </nav>
-<div id="mobile-menu" class="mobile-menu">
-  <button onclick="go('work')">Projects</button>
-  <button onclick="go('services')">Services</button>
-  <button onclick="go('blog')">Blog</button>
-  <button onclick="go('read')">Receive Signal</button>
-  <button onclick="go('sayhi')">Signal Audit</button>
+<div id="mobile-menu" class="mobile-menu" role="menu" aria-label="Explore">
+  <p class="mm-label">More from Kieran</p>
+  <button role="menuitem" onclick="go('work')">The Work</button>
+  <button role="menuitem" onclick="go('services')">Services</button>
+  <button role="menuitem" onclick="go('blog')">Blog</button>
+  <button role="menuitem" onclick="go('home','about')">About</button>
+  <button role="menuitem" onclick="go('read')">Newsletter</button>
+  <button role="menuitem" onclick="go('sayhi')">Signal Audit</button>
+  <div class="mm-rule"></div>
+  <button class="mm-jump" role="menuitem" onclick="toggleMenu(false);kfJump()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Jump to anything<kbd>/</kbd></button>
 </div>
 
 <button class="kf-badge" onclick="kfBadgeClick(this)" aria-label="About Kieran Fielder, Brand Copywriter">
@@ -723,8 +767,16 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
 <div class="tabbar" role="navigation" aria-label="Quick navigation">
   <button class="tab" type="button" data-tab="home" onclick="go('home')"><svg viewBox="0 0 26 12" fill="none" aria-hidden="true"><path d="M0 6H6L8 2L11 10L13 6H26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></button>
   <button class="tab" type="button" data-tab="work" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Work</span></button>
-  <button class="tab" type="button" data-tab="read" onclick="go('read')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span>Signal</span></button>
+  <button class="tab" type="button" data-tab="read" onclick="kfSignup(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span>Signal</span></button>
   <button class="tab" type="button" data-tab="jump" onclick="kfJump()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Jump</span></button>
+  <p class="tb-cap">The Signal Newsletter · one email every week</p>
+  <form class="tb-form" onsubmit="return subscribeNL(this)">
+    <input class="tb-input" type="email" required autocomplete="email" placeholder="your@email.com" name="em" aria-label="Your email address"/>
+    <input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+    <button class="tb-go" type="submit">Join</button>
+    <button class="tb-x" type="button" aria-label="Close sign-up" onclick="kfSignup(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </form>
+  <p class="nl-status tb-status" aria-live="polite"></p>
 </div>
 
 <!-- HOME PAGE -->
@@ -739,14 +791,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       <h1 class="hb3-w hb3-c">don't make noise.</h1>
       <p class="hb3-w hb3-d">They show&hellip;</p>
       <h1 class="hb3-w hb3-signal"><span class="sub-signal">Signal</span>.</h1>
-      <button class="hb-signup-btn hb3-cta" onclick="go('read')"><span class="hb-btn-label">The Signal Newsletter</span></button>
-      <form class="hb-form" onsubmit="return subscribeNL(this)">
-        <input class="hb-form-input" type="email" required autocomplete="email" placeholder="your@email.com" name="em" aria-label="Your email address"/>
-        <input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"/>
-        <button class="hb-form-btn" type="submit">Subscribe</button>
-      </form>
-      <p class="nl-status hb-form-status" aria-live="polite"></p>
-      <p class="hb-form-fine">One email every week. Unsubscribe any time.</p>
+      <button class="hb-signup-btn hb3-cta" onclick="kfNewsletter()"><span class="hb-btn-label">The Signal Newsletter</span></button>
     </div>
   </section>
 
@@ -765,6 +810,7 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
       <p class="se-claim se-claim-2 reveal">What makes your brand impossible to confuse with anyone else.</p>
       <div class="se-framework">
         <p class="se-framework-label">Signal is&hellip;</p>
+        <div class="se-rail">
         <div class="se-framework-grid">
           <div class="se-framework-item">
             <span class="se-framework-num">01</span>
@@ -787,10 +833,6 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
             <p>How that turns into customers.</p>
           </div>
         </div>
-        <div class="se-cnav">
-          <div class="se-ctrack" aria-hidden="true"><span class="se-cfill"></span></div>
-          <button class="se-cbtn" type="button" data-dir="-1" aria-label="Previous part of Signal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <button class="se-cbtn" type="button" data-dir="1" aria-label="Next part of Signal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
       <div class="se-beats reveal">
@@ -1763,9 +1805,18 @@ function sendEnquiry(form) {
   return false;
 }
 
-function toggleMenu() {
-  document.getElementById('mobile-menu').classList.toggle('open');
+function toggleMenu(force) {
+  const m = document.getElementById('mobile-menu');
+  m.classList.toggle('open', typeof force === 'boolean' ? force : !m.classList.contains('open'));
 }
+// Explore menu: keep the pill's state in step (go() also closes the menu), and close on a click outside or Esc.
+(function () {
+  const m = document.getElementById('mobile-menu'), b = document.querySelector('.nav-explore');
+  if (!m || !b) return;
+  new MutationObserver(() => b.setAttribute('aria-expanded', String(m.classList.contains('open')))).observe(m, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', (e) => { if (m.classList.contains('open') && !m.contains(e.target) && !b.contains(e.target)) toggleMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('open')) { toggleMenu(false); b.focus(); } });
+})();
 
 function toggleCollapsible(btn) {
   btn.classList.toggle('active');
@@ -2032,103 +2083,90 @@ go('home');
   };
   const mo = new MutationObserver(paint);
   document.querySelectorAll('.page').forEach((p) => mo.observe(p, { attributes: true, attributeFilter: ['class'] }));
+  // Sign-up in the bar: Signal (or the hero button on phones) turns the bar into the newsletter field.
+  const input = bar.querySelector('.tb-input'), status = bar.querySelector('.tb-status');
+  window.kfSignup = (on) => {
+    bar.classList.toggle('signup', on);
+    document.body.classList.toggle('signup-open', on); // the hero button steps back while the bar is the sign-up
+    if (on) setTimeout(() => input.focus(), 60); else input.blur();
+  };
+  window.kfNewsletter = () => { if (getComputedStyle(bar).display !== 'none') kfSignup(true); else go('read'); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('signup')) kfSignup(false); });
+  new MutationObserver(() => { if (status.classList.contains('is-success')) setTimeout(() => kfSignup(false), 3200); })
+    .observe(status, { attributes: true, attributeFilter: ['class'] });
   bar.addEventListener('click', () => { if (navigator.vibrate) navigator.vibrate(8); });
   paint();
 })();
 
-// Signal carousel (laptop): arrows, a position line, and mouse drag that settles on the nearest card.
+// Signal rail (laptop): a second set of the four cards follows the first, so the row can drift past forever
+// (the CSS animation moves it by exactly one set). The copies are hidden from screen readers and on phones.
 (function () {
   const grid = document.querySelector('.se-framework-grid');
-  const nav = document.querySelector('.se-cnav');
-  if (!grid || !nav) return;
-  const wide = matchMedia('(min-width:641px)');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const fill = nav.querySelector('.se-cfill');
-  const [prev, next] = nav.querySelectorAll('.se-cbtn');
-  const step = () => { const c = grid.querySelector('.se-framework-item'); return c ? c.getBoundingClientRect().width + 20 : 400; };
-  function paint() {
-    if (!wide.matches) return;
-    const max = grid.scrollWidth - grid.clientWidth;
-    const shown = grid.scrollWidth ? (grid.clientWidth / grid.scrollWidth) * 100 : 100;
-    const p = max > 0 ? grid.scrollLeft / max : 0;
-    fill.style.width = shown + '%';
-    fill.style.left = p * (100 - shown) + '%';
-    prev.disabled = grid.scrollLeft <= 2;
-    next.disabled = grid.scrollLeft >= max - 2;
-  }
-  nav.addEventListener('click', (e) => {
-    const b = e.target.closest('.se-cbtn');
-    if (b) grid.scrollBy({ left: +b.dataset.dir * step(), behavior: still.matches ? 'auto' : 'smooth' });
+  if (!grid) return;
+  Array.from(grid.querySelectorAll('.se-framework-item')).forEach((card) => {
+    const c = card.cloneNode(true);
+    c.classList.add('se-clone');
+    c.setAttribute('aria-hidden', 'true');
+    c.removeAttribute('style');
+    grid.appendChild(c);
   });
-  let ticking = false;
-  grid.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; paint(); }); } }, { passive: true });
-  window.addEventListener('resize', paint);
-  let drag = null;
-  grid.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || !wide.matches) return;
-    drag = { x: e.clientX, left: grid.scrollLeft, moved: false, id: e.pointerId };
-  });
-  grid.addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x;
-    if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; grid.classList.add('dragging'); grid.setPointerCapture(drag.id); }
-    if (drag.moved) grid.scrollLeft = drag.left - dx;
-  });
-  const end = () => {
-    if (!drag) return;
-    const moved = drag.moved;
-    drag = null;
-    if (!moved) return;
-    const s = step(), target = Math.round(grid.scrollLeft / s) * s;
-    grid.classList.remove('dragging');
-    grid.scrollLeft = grid.scrollLeft; // keep the spot while snapping comes back on
-    grid.scrollTo({ left: target, behavior: still.matches ? 'auto' : 'smooth' });
-  };
-  grid.addEventListener('pointerup', end);
-  grid.addEventListener('pointercancel', end);
-  if (wide.addEventListener) wide.addEventListener('change', paint);
-  paint();
 })();
 
-// Blur reveal: statement lines come into focus word by word as they scroll up the screen, finishing by the time
-// they reach about 40% of the way down (or wherever the page lets them reach). Off with reduced motion.
+// Blur reveal: every line in "What is Signal?" (and the newsletter promise and footer lines) comes into focus word
+// by word as it scrolls up the screen, finishing by about 40% of the way down, or wherever the page end allows.
+// Card text only does this on phones, where the cards stack; on laptops the cards drift past and stay sharp.
+// "Signal is the angle only you see." keeps its own blur-in with the flash. Off with reduced motion.
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const sets = ['.se-claim-2', '.ss-promise', '#contact .f-cta', '#contact .f-cta-sub']
-    .map((q) => document.querySelector(q))
-    .filter((el) => el && el.children.length === 0)
-    .map((el) => {
-      const words = el.textContent.trim().split(/\s+/);
-      el.textContent = '';
-      const spans = words.map((w, i) => {
-        const s = document.createElement('span');
-        s.className = 'br-w';
-        s.textContent = w;
-        el.appendChild(s);
-        if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
-        return s;
+  const phone = matchMedia('(max-width:640px)');
+  const Q = ['#signal-explain .se-kicker', '#signal-explain .se-claim-2', '#signal-explain .se-framework-label',
+    '#signal-explain .se-framework-item:not(.se-clone) .se-framework-num', '#signal-explain .se-framework-item:not(.se-clone) h3',
+    '#signal-explain .se-framework-item:not(.se-clone) p', '#signal-explain .se-doors', '.ss-promise', '#contact .f-cta', '#contact .f-cta-sub'];
+  const split = (el) => {
+    const spans = [];
+    const walk = (node) => {
+      Array.from(node.childNodes).forEach((n) => {
+        if (n.nodeType === 1) { walk(n); return; }
+        if (n.nodeType !== 3 || !n.textContent.trim()) return;
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const sp = document.createElement('span');
+          sp.className = 'br-w';
+          sp.textContent = part;
+          frag.appendChild(sp);
+          spans.push(sp);
+        });
+        n.replaceWith(frag);
       });
-      return { el, spans };
-    });
+    };
+    walk(el);
+    return spans;
+  };
+  const sets = [];
+  Q.forEach((q) => document.querySelectorAll(q).forEach((el) => sets.push({ el, spans: split(el), card: !!el.closest('.se-framework-item') })));
   if (!sets.length) return;
-  const K = 3; // words in focus-change at once
+  const K = 3; // words changing focus at once
+  const clear = (spans) => spans.forEach((sp) => { sp.style.opacity = ''; sp.style.filter = ''; sp.style.transform = ''; });
   let ticking = false;
   function update() {
     ticking = false;
     const vh = innerHeight, maxScroll = document.documentElement.scrollHeight - vh;
-    for (const { el, spans } of sets) {
+    for (const { el, spans, card } of sets) {
+      if (card && !phone.matches) { clear(spans); continue; }
       if (!el.offsetParent) continue;
       const r = el.getBoundingClientRect();
       if (r.bottom < -100 || r.top > vh + 100) continue;
       const start = vh * 0.92;
       const end = Math.min(start - 60, Math.max(vh * 0.42, r.top - (maxScroll - scrollY)));
-      const p = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
-      const t = p * (spans.length + K);
-      spans.forEach((s, i) => {
+      const pr = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
+      const t = pr * (spans.length + K);
+      spans.forEach((sp, i) => {
         const k = Math.max(0, Math.min(1, (t - i) / K));
-        s.style.opacity = (0.12 + 0.88 * k).toFixed(3);
-        s.style.filter = k >= 1 ? '' : `blur(${((1 - k) * 10).toFixed(2)}px)`;
-        s.style.transform = k >= 1 ? '' : `translateY(${((1 - k) * 0.18).toFixed(3)}em)`;
+        sp.style.opacity = k >= 1 ? '' : (0.12 + 0.88 * k).toFixed(3);
+        sp.style.filter = k >= 1 ? '' : `blur(${((1 - k) * 10).toFixed(2)}px)`;
+        sp.style.transform = k >= 1 ? '' : `translateY(${((1 - k) * 0.18).toFixed(3)}em)`;
       });
     }
   }
