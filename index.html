@@ -803,6 +803,8 @@ footer .seam-tex{height:72px}
 .il-dek{display:block;margin-top:12px;font:400 17px/1.55 'DM Sans',sans-serif;color:var(--muted)}
 .il-time{display:block;margin-top:14px;text-align:right;font:500 14px/1 'DM Sans',sans-serif;color:var(--muted)}
 #p-blog .issue-list{margin-top:8px}
+.il-empty{margin:0;padding:34px 0;border-bottom:1px solid var(--border);font:500 clamp(19px,2.2vw,24px)/1.45 'Poppins',sans-serif;color:var(--ink)}
+.issues-home[hidden],.ss-sample[hidden]{display:none}
 /* Issue reading page. */
 #p-issue{background:#fff}
 .is-wrap{max-width:720px;margin:0 auto;padding:112px 24px 40px;color:var(--body)}
@@ -1754,7 +1756,6 @@ go('home');
     { label: 'About the writer', keys: 'bio who kieran writer', run: () => go('home', 'about') },
     { label: 'What is Signal', keys: 'framework positioning psychology creative growth', run: () => go('home', 'signal-explain') },
     { label: 'Signal issues', keys: 'archive posts blog read issue', run: () => go('blog') },
-    { label: 'Latest issue', keys: 'sample example read newest', run: () => kfIssue() },
     { label: 'Get Signal, free', keys: 'subscribe email newsletter weekly sign up join', run: () => kfSignup(true) },
     { label: 'The newsletter page', keys: 'signal newsletter subscribe about', run: () => go('read') },
     { label: 'Signal Audit', keys: 'audit diagnostic score test', run: () => go('sayhi') },
@@ -2016,76 +2017,23 @@ go('home');
   });
 })();
 
-// ── Signal issues. Each issue is one entry below; the home card, both lists and the reading page are drawn from it.
-// To add a real issue: copy an entry to the top, change the words, and drop "sample" (it marks placeholder issues).
-const KF_ISSUES = [
-  {
-    slug: 'one-sentence-test', cat: 'Positioning', sample: true,
-    title: 'The one-sentence test your SaaS homepage <em>keeps failing</em>',
-    dek: 'If a stranger can’t repeat what you do after five seconds, nothing below the fold gets read. Here’s how to pass.',
-    pull: { q: '“So… what does it actually do?”', t: 'Write the sentence your best customer uses to describe you to a colleague, and put it above the fold.', m: 'Not your mission statement. Their words, in their order.' },
-    body: [
-      { h: 'Where the sentence goes missing', p: [
-        'Most SaaS homepages open with an ambition: “The platform for modern teams.” “Work, reimagined.” Ambitions are easy to agree with and impossible to repeat. A visitor from an ad gives you about five seconds, and in those five seconds they want one thing: what is this, and is it for me?',
-        'The sentence goes missing because your team knows too much. You’ve heard the product explained a thousand ways, so the plain version feels obvious. Your buyer has never heard it once.' ] },
-      { h: 'Three ways to find it', items: [
-        { h: 'Listen to the sales call, not the pitch deck', p: 'Somewhere in your call recordings a customer explains you better than your homepage does. Write down the exact words. They are usually shorter than yours and far more specific.' },
-        { h: 'Read your best reviews out loud', p: 'Reviews are buyers explaining you to other buyers. Look for the phrase that keeps coming back. That repetition is your positioning, already market-tested.' },
-        { h: 'Ask for the before', p: 'Ask three customers what they used before you. The answer tells you what you’re really replacing, and the sentence often writes itself: “Like a spreadsheet, without the copy-paste.”' } ] },
-      { h: 'Then test it', p: [
-        'Show the new headline to five people outside your industry for five seconds. Ask what it does and who it’s for. If they can’t say, rewrite it. If they can, you’ve found your Signal, and everything below the fold finally gets a chance to be read.' ] }
-    ]
-  },
-  {
-    slug: 'clarity-beats-capability', cat: 'Psychology', sample: true,
-    title: 'Why buyers pick the tool they <em>already understand</em>',
-    dek: 'Most SaaS deals aren’t lost to a better product. They’re lost to a clearer one.',
-    pull: { q: '“Is this going to be a pain to switch to?”', t: 'Show the first ten minutes, not the feature list.', m: 'A short recording of day one beats ten feature tiles.' },
-    body: [
-      { h: 'Clarity beats capability', p: [
-        'Your buyer isn’t only choosing software. They’re choosing something they’ll have to defend: to their boss, to their team, to themselves when onboarding drags. Every unclear page adds risk to that choice, and people avoid risk long before they compare features.',
-        'So the product that feels easiest to understand often wins, even when it does less. Clarity is a feature. It just never appears in the comparison table.' ] },
-      { h: 'Three signals that lower the risk', items: [
-        { h: 'Name what they’re replacing', p: 'Buyers think in switches, not categories. “Swap the weekly status meeting for a two-minute update” is easier to picture than “async collaboration platform.”' },
-        { h: 'Show the first ten minutes', p: 'Fear of switching is fear of the unknown first week. A short walkthrough of day one turns the unknown into something they’ve already watched.' },
-        { h: 'Give them a sentence to forward', p: 'Most B2B deals need a second yes. Give your champion a line they can paste into Slack that makes the case without you in the room.' } ] },
-      { h: 'The takeaway', p: [
-        'Before you add another feature to the page, remove one source of doubt. The tool that feels safe to choose gets chosen.' ] }
-    ]
-  },
-  {
-    slug: 'changelog-growth-channel', cat: 'Growth', sample: true,
-    title: 'Your changelog is a <em>growth channel</em>',
-    dek: 'You ship every week and tell almost nobody. Here’s how to turn release notes into reasons to come back.',
-    pull: { q: '“What’s new since I last logged in?”', t: 'Rewrite every release note as the problem it solves, in the customer’s words.', m: '“Faster exports” becomes “Month-end reports in seconds, not minutes.”' },
-    body: [
-      { h: 'Shipping isn’t telling', p: [
-        'Most SaaS teams ship more than their customers will ever notice. The work lands in a changelog written for engineers, and the people who asked for it never find out. To them, the product hasn’t changed in months.',
-        'Every release is a small reason for a quiet account to come back. Most of those reasons go unsent.' ] },
-      { h: 'Three habits that make releases sell', items: [
-        { h: 'Lead with the problem', p: 'Nobody wants “improved filtering”. They want to find last quarter’s invoices without scrolling. Write the before, then the after.' },
-        { h: 'Tell the people who asked', p: 'Tag feature requests to the accounts behind them. When it ships, a personal note to those customers does more than any launch post.' },
-        { h: 'Show it where they already are', p: 'A one-line message inside the product, at the moment it’s useful, beats an email they’ll skim on Friday.' } ] },
-      { h: 'Why it compounds', p: [
-        'Each clear release note reminds a customer they chose a product that keeps getting better. That feeling is retention, and retention is the cheapest growth you’ll ever buy.' ] }
-    ]
-  },
-  {
-    slug: 'second-read', cat: 'Creative', sample: true,
-    title: 'Why most copy fails <em>the second read</em>',
-    dek: 'Anyone can write copy that survives the first read. The sale falls apart on the second.',
-    pull: { q: '“Would I still believe this tomorrow morning?”', t: 'Cut every claim you can’t back within one sentence.', m: 'Then replace one adjective per paragraph with a fact.' },
-    body: [
-      { p: [ 'Anyone can write copy that survives the first read. The first read is fast, generous, half-skimmed on a phone, and it forgives almost everything. The sale falls apart on the second read: the one where your prospect comes back an hour later, defences up, looking for a reason to say no.' ] },
-      { h: 'The second read is a stress test', p: [
-        'On the second read, adjectives collapse. “Effortless”, “seamless”, “powerful”: the reader doesn’t feel them twice. What survives is anything with weight: a number, a mechanism, a named customer, a specific bad day the product prevents. That’s why the strongest line in most of my drafts is usually the least decorated one.' ],
-        quote: '“Adjectives get you the first read. Evidence gets you the reply.”',
-        after: [ 'So when I edit, I do the second read on purpose. Same copy, next morning, phone in hand, pretending I’m busy and mildly annoyed, because that’s exactly who’s reading it.' ] },
-      { h: 'Steal the checklist', p: [
-        'Cut every claim you can’t back within one sentence. Replace one adjective per paragraph with a fact. Read the call to action as if you’ve already been interrupted twice. If it still earns the click, ship it.' ] }
-    ]
-  }
-];
+// ── Signal issues. Each issue is one entry in KF_ISSUES, newest first. The home card, the "Start with these." list,
+// the Issues page and each issue's own page (with its shareable #issue/slug link) are all drawn from it. While the list
+// is empty, the home section and the "Read a sample issue" link stay hidden and the Issues page says one is on its way.
+//
+// To add an issue, copy this into the list and fill it in:
+//   {
+//     slug: 'short-link-name', cat: 'Positioning',            // cat: Positioning, Psychology, Creative or Growth
+//     title: 'The headline, with the last words <em>in italics</em>',
+//     dek: 'One or two sentences under the headline.',
+//     pull: { q: '“The question a reader asks”', t: 'What to try.', m: 'One more line of detail.' },
+//     body: [
+//       { h: 'A section heading', p: [ 'A paragraph.', 'Another paragraph.' ] },
+//       { h: 'A numbered section', items: [ { h: 'First point', p: 'Its paragraph.' }, { h: 'Second point', p: 'Its paragraph.' } ] },
+//       { h: 'Another section', p: [ 'A paragraph.' ], quote: '“An optional pull quote.”', after: [ 'A paragraph after the quote.' ] }
+//     ]
+//   },
+const KF_ISSUES = [];
 
 (function () {
   const plain = (html) => html.replace(/<[^>]+>/g, '');
@@ -2099,13 +2047,17 @@ const KF_ISSUES = [
   };
   const mins = (it) => Math.max(2, Math.round(words(it) / 200));
   const bySlug = (slug) => KF_ISSUES.find((x) => x.slug === slug) || KF_ISSUES[0];
+  const none = !KF_ISSUES.length;
+  document.getElementById('issues').hidden = none;                          // home: card and list
+  document.querySelectorAll('.ss-sample').forEach((b) => { b.hidden = none; }); // "Read a sample issue"
+
   const idFor = (text) => 'is-' + plain(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const pullHtml = (it) => '<div class="is-pull"><p class="is-pull-l">The question</p><p class="is-pull-q">' + it.pull.q + '</p>' +
     '<p class="is-pull-l is-pull-l2">What to try</p><p class="is-pull-t">' + it.pull.t + '</p><p class="is-pull-m">' + it.pull.m + '</p></div>';
 
   // Home: the feature card (the newest issue).
   const feature = document.querySelector('.ih-feature');
-  if (feature) {
+  if (feature && !none) {
     const it = KF_ISSUES[0];
     feature.innerHTML = '<article class="ih-card">' +
       '<div class="ih-card-head"><span class="ih-mark">Signal<i>.</i></span><span class="ih-kind">The weekly newsletter</span></div>' +
@@ -2116,6 +2068,7 @@ const KF_ISSUES = [
   // Lists (home and the Issues page).
   document.querySelectorAll('.issue-list').forEach((list) => {
     const limit = +list.dataset.limit || KF_ISSUES.length;
+    if (none) { list.innerHTML = '<p class="il-empty">The first issue is on its way. Receive Signal and it lands in your inbox before it lands here.</p>'; return; }
     list.innerHTML = KF_ISSUES.slice(0, limit).map((it, i) =>
       '<button class="il-item" type="button" onclick="kfIssue(\'' + it.slug + '\')">' +
       '<span class="il-top"><span class="il-cat">' + it.cat + '</span>' + (i === 0 ? '<span class="il-pill">Latest issue</span>' : '') +
@@ -2127,6 +2080,7 @@ const KF_ISSUES = [
   // Reading page.
   const body = document.getElementById('issue-body');
   window.kfIssue = (slug) => {
+    if (none) { go('blog'); return; }
     const it = bySlug(slug || KF_ISSUES[0].slug);
     const toc = [];
     let html = '<div class="is-top"><button class="is-back" type="button" onclick="go(\'blog\')">Signal issues</button><span>The weekly newsletter</span></div>' +
@@ -2194,7 +2148,7 @@ const KF_ISSUES = [
 
   // Shared links (#issue/slug) open that issue.
   const m = KF_START_HASH.match(/^#issue\/([a-z0-9-]+)/);
-  if (m) kfIssue(m[1]);
+  if (m && !none) kfIssue(m[1]);
 })();
 
 // Blur reveal: every line in "What is Signal?" (and the newsletter promise and footer lines) comes into focus word
