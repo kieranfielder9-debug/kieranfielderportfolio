@@ -646,6 +646,38 @@ footer .seam-tex{height:72px}
 #hero.hb3-in .hb-form-fine{opacity:1}
 @media (max-width:640px) and (max-aspect-ratio:1/1){.hb-form{margin-top:14px}}
 @media (prefers-reduced-motion:reduce){.hb-form,.hb-form-fine{opacity:1!important;transform:none!important;transition:none!important}}
+/* SIGNAL CAROUSEL (laptop). The four cards scroll sideways and snap, full width, with arrows and a position line.
+   Drag with a mouse, swipe on a trackpad. Phones keep the stacking cards. */
+.se-cnav{display:none}
+@media (min-width:641px){
+  .se-framework{max-width:none;width:100vw;margin-left:calc(50% - 50vw)}
+  .se-framework-grid{--cpad:max(24px,calc(50vw - 560px));display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--cpad);padding:10px var(--cpad) 34px;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+  .se-framework-grid::-webkit-scrollbar{display:none}
+  .se-framework-grid.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+  .se-framework-item{flex:0 0 min(380px,40vw);scroll-snap-align:start;box-shadow:0 18px 30px rgba(0,0,0,.4)}
+  .se-cnav{display:flex;align-items:center;gap:12px;padding:0 max(24px,calc(50vw - 560px))}
+  .se-ctrack{position:relative;flex:1;height:2px;margin-right:12px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+  .se-cfill{position:absolute;top:0;bottom:0;left:0;width:40%;background:var(--orange);border-radius:2px}
+  .se-cbtn{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:none;color:#fff;cursor:pointer;transition:background .2s,color .2s,border-color .2s,opacity .2s}
+  .se-cbtn svg{width:20px;height:20px}
+  .se-cbtn:hover:not(:disabled){background:var(--orange);border-color:var(--orange);color:var(--ink)}
+  .se-cbtn:disabled{opacity:.3;cursor:default}
+}
+/* BLUR REVEAL. Statement lines come into focus word by word as they scroll up the screen (set by the script). */
+.br-w{display:inline-block}
+/* PHONE TAB BAR. A floating ink capsule with four tabs; the KF mark is the Home icon, so the corner badge steps aside. */
+.tabbar{display:none}
+@media (max-width:700px){
+  .tabbar{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:95;display:flex;gap:4px;padding:6px;background:rgba(10,10,10,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 4px 8px;border:0;border-radius:16px;background:none;color:rgba(255,255,255,.62);font:600 11px/1 'DM Sans',sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+  .tab svg{width:22px;height:22px}
+  .tab[data-tab="home"] svg{width:26px}
+  .tab.on{background:rgba(255,77,0,.18);color:var(--orange)}
+  .tab:active{transform:scale(.96)}
+  .kf-badge{display:none!important}
+  footer{padding-bottom:150px!important}
+}
+@media (hover:none),(pointer:coarse){.cmdk-foot{display:none}}
 </style>
 
 <!-- Analytics (GA4) -->
@@ -686,6 +718,14 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
   </span>
   <span class="kf-label">Kieran Fielder — Brand Copywriter</span>
 </button>
+
+<!-- PHONE TAB BAR. Floating at the bottom on phones; Jump opens the same quick-jump panel as / on a laptop. -->
+<div class="tabbar" role="navigation" aria-label="Quick navigation">
+  <button class="tab" type="button" data-tab="home" onclick="go('home')"><svg viewBox="0 0 26 12" fill="none" aria-hidden="true"><path d="M0 6H6L8 2L11 10L13 6H26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></button>
+  <button class="tab" type="button" data-tab="work" onclick="go('work')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Work</span></button>
+  <button class="tab" type="button" data-tab="read" onclick="go('read')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span>Signal</span></button>
+  <button class="tab" type="button" data-tab="jump" onclick="kfJump()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Jump</span></button>
+</div>
 
 <!-- HOME PAGE -->
 <div id="p-home" class="page">
@@ -746,6 +786,11 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
             <h3>Growth</h3>
             <p>How that turns into customers.</p>
           </div>
+        </div>
+        <div class="se-cnav">
+          <div class="se-ctrack" aria-hidden="true"><span class="se-cfill"></span></div>
+          <button class="se-cbtn" type="button" data-dir="-1" aria-label="Previous part of Signal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="se-cbtn" type="button" data-dir="1" aria-label="Next part of Signal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
       <div class="se-beats reveal">
@@ -1784,11 +1829,11 @@ go('home');
     { label: 'Privacy', keys: 'data legal analytics cookies', run: () => go('privacy') },
     { label: 'Toggle grid', keys: 'grid layout columns guides', hint: 'G', run: () => setGrid(!document.body.classList.contains('grid-on')) },
     { label: 'Back to top', keys: 'top start', run: () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }) },
-  ];
+  ].filter((it) => !(it.hint === 'G' && typeof isTouch === 'function' && isTouch())); // no grid on touch screens
   const pal = document.createElement('div');
   pal.className = 'cmdk';
   pal.hidden = true;
-  pal.innerHTML = '<div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Quick jump">' +
+  pal.innerHTML = '<div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Quick jump" tabindex="-1">' +
     '<div class="cmdk-field"><span class="cmdk-prompt" aria-hidden="true">&gt;</span>' +
     '<input class="cmdk-input" id="cmdk-input" type="text" placeholder="Jump to a page…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list"></div>' +
     '<ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Pages"></ul>' +
@@ -1822,12 +1867,13 @@ go('home');
     input.removeAttribute('aria-activedescendant');
     paint();
   };
-  const open = () => {
+  // From the phone tab bar, open without raising the keyboard; tap the field to type.
+  const open = (fromTab) => {
     returnFocus = document.activeElement;
     pal.hidden = false;
     input.value = '';
     renderList('');
-    input.focus();
+    if (fromTab === true) pal.querySelector('.cmdk-box').focus(); else input.focus();
   };
   const close = () => {
     if (pal.hidden) return;
@@ -1859,6 +1905,8 @@ go('home');
   list.addEventListener('click', (e) => { const row = e.target.closest('.cmdk-item'); if (row) run(+row.dataset.i); });
   list.addEventListener('pointermove', (e) => { const row = e.target.closest('.cmdk-item'); if (row && +row.dataset.i !== active) { active = +row.dataset.i; paint(); } });
   pal.addEventListener('click', (e) => { if (e.target === pal) close(); });
+  pal.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  window.kfJump = () => open(true);
 
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented) return;
@@ -1968,6 +2016,125 @@ go('home');
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
   if (phone.addEventListener) phone.addEventListener('change', queue);
+  update();
+})();
+
+// Phone tab bar: light up the tab for the page being read, and tick on tap.
+(function () {
+  const bar = document.querySelector('.tabbar');
+  if (!bar) return;
+  const tabs = Array.from(bar.querySelectorAll('.tab'));
+  const key = (id) => (id === 'p-home' ? 'home' : id === 'p-work' || id.startsWith('p-case') ? 'work' : id === 'p-read' ? 'read' : '');
+  const paint = () => {
+    const page = document.querySelector('.page.active');
+    const k = page ? key(page.id) : '';
+    tabs.forEach((t) => { const on = t.dataset.tab === k; t.classList.toggle('on', on); if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
+  };
+  const mo = new MutationObserver(paint);
+  document.querySelectorAll('.page').forEach((p) => mo.observe(p, { attributes: true, attributeFilter: ['class'] }));
+  bar.addEventListener('click', () => { if (navigator.vibrate) navigator.vibrate(8); });
+  paint();
+})();
+
+// Signal carousel (laptop): arrows, a position line, and mouse drag that settles on the nearest card.
+(function () {
+  const grid = document.querySelector('.se-framework-grid');
+  const nav = document.querySelector('.se-cnav');
+  if (!grid || !nav) return;
+  const wide = matchMedia('(min-width:641px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const fill = nav.querySelector('.se-cfill');
+  const [prev, next] = nav.querySelectorAll('.se-cbtn');
+  const step = () => { const c = grid.querySelector('.se-framework-item'); return c ? c.getBoundingClientRect().width + 20 : 400; };
+  function paint() {
+    if (!wide.matches) return;
+    const max = grid.scrollWidth - grid.clientWidth;
+    const shown = grid.scrollWidth ? (grid.clientWidth / grid.scrollWidth) * 100 : 100;
+    const p = max > 0 ? grid.scrollLeft / max : 0;
+    fill.style.width = shown + '%';
+    fill.style.left = p * (100 - shown) + '%';
+    prev.disabled = grid.scrollLeft <= 2;
+    next.disabled = grid.scrollLeft >= max - 2;
+  }
+  nav.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-cbtn');
+    if (b) grid.scrollBy({ left: +b.dataset.dir * step(), behavior: still.matches ? 'auto' : 'smooth' });
+  });
+  let ticking = false;
+  grid.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; paint(); }); } }, { passive: true });
+  window.addEventListener('resize', paint);
+  let drag = null;
+  grid.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !wide.matches) return;
+    drag = { x: e.clientX, left: grid.scrollLeft, moved: false, id: e.pointerId };
+  });
+  grid.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; grid.classList.add('dragging'); grid.setPointerCapture(drag.id); }
+    if (drag.moved) grid.scrollLeft = drag.left - dx;
+  });
+  const end = () => {
+    if (!drag) return;
+    const moved = drag.moved;
+    drag = null;
+    if (!moved) return;
+    const s = step(), target = Math.round(grid.scrollLeft / s) * s;
+    grid.classList.remove('dragging');
+    grid.scrollLeft = grid.scrollLeft; // keep the spot while snapping comes back on
+    grid.scrollTo({ left: target, behavior: still.matches ? 'auto' : 'smooth' });
+  };
+  grid.addEventListener('pointerup', end);
+  grid.addEventListener('pointercancel', end);
+  if (wide.addEventListener) wide.addEventListener('change', paint);
+  paint();
+})();
+
+// Blur reveal: statement lines come into focus word by word as they scroll up the screen, finishing by the time
+// they reach about 40% of the way down (or wherever the page lets them reach). Off with reduced motion.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sets = ['.se-claim-2', '.ss-promise', '#contact .f-cta', '#contact .f-cta-sub']
+    .map((q) => document.querySelector(q))
+    .filter((el) => el && el.children.length === 0)
+    .map((el) => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      const spans = words.map((w, i) => {
+        const s = document.createElement('span');
+        s.className = 'br-w';
+        s.textContent = w;
+        el.appendChild(s);
+        if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+        return s;
+      });
+      return { el, spans };
+    });
+  if (!sets.length) return;
+  const K = 3; // words in focus-change at once
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const vh = innerHeight, maxScroll = document.documentElement.scrollHeight - vh;
+    for (const { el, spans } of sets) {
+      if (!el.offsetParent) continue;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) continue;
+      const start = vh * 0.92;
+      const end = Math.min(start - 60, Math.max(vh * 0.42, r.top - (maxScroll - scrollY)));
+      const p = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
+      const t = p * (spans.length + K);
+      spans.forEach((s, i) => {
+        const k = Math.max(0, Math.min(1, (t - i) / K));
+        s.style.opacity = (0.12 + 0.88 * k).toFixed(3);
+        s.style.filter = k >= 1 ? '' : `blur(${((1 - k) * 10).toFixed(2)}px)`;
+        s.style.transform = k >= 1 ? '' : `translateY(${((1 - k) * 0.18).toFixed(3)}em)`;
+      });
+    }
+  }
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
   update();
 })();
 </script>
