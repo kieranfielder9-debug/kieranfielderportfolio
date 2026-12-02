@@ -757,7 +757,9 @@ footer .seam-tex{height:72px}
 /* LAPTOP HERO. Type is capped by the screen height too, and the bottom is kept clear, so the sign-up bar never
    crowds the line above it on short laptop screens. */
 @media (min-width:701px){
-  .hb3-scatter{padding-bottom:150px}
+  .hb3-scatter{padding-bottom:190px}
+  /* The line under the headline sits just above the sign-up bar, so the two read as one. */
+  .hb3-sub{position:absolute;left:0;right:0;bottom:110px;margin:0 auto;padding:0 24px}
   .hb3-a{font-size:clamp(24px,min(4vw,6.2vh),52px)}
   .hb3-b,.hb3-c{font-size:clamp(26px,min(4.4vw,6.8vh),58px)}
   .hb3-d{font-size:clamp(20px,min(3vw,4.6vh),38px)}
