@@ -855,6 +855,22 @@ footer .seam-tex{height:72px}
 .is-chip-x{width:36px;height:46px;display:grid;place-items:center;border:0;background:none;color:rgba(255,255,255,.6);cursor:pointer}
 .is-chip-x svg{width:18px;height:18px}
 @media (max-width:700px){.is-chip{bottom:calc(86px + env(safe-area-inset-bottom,0px));padding-left:18px}.is-chip p{font-size:15px}.is-chip em{font-size:16px}.is-chip-go{padding:0 14px;font-size:11px;letter-spacing:.1em}}
+/* CORNER CIRCLE. Signal. with the pulse; it opens the sign-up. On laptops it lifts above the sign-up bar's line while
+   the bar is showing, so the two never overlap. */
+.kf-word{font:700 14px/1 'Poppins',sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.kf-word i{font-style:normal;color:var(--orange)}
+.kf-badge{transition:bottom .3s ease}
+@media (min-width:701px){.bar-signup .kf-badge{bottom:96px}}
+@media (max-width:900px){.kf-word{font-size:11px}}
+/* HERO DEPTH (laptops with a mouse). Extruded letters: the ink lines get darker-orange sides, "Signal" gets light grey
+   sides; --ex/--ey (set by the script) point the depth away from the cursor, and the block tilts slightly toward it. */
+@media (min-width:701px) and (hover:hover) and (pointer:fine){
+  #hero{--ex:1px;--ey:1.2px}
+  .hb3-scatter{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+  .hb3-b,.hb3-c,.hb3-d,.hb3-signal{text-shadow:calc(var(--ex)*1) calc(var(--ey)*1) 0 #CC3D00,calc(var(--ex)*2) calc(var(--ey)*2) 0 #BD3800,calc(var(--ex)*3) calc(var(--ey)*3) 0 #AE3400,calc(var(--ex)*4) calc(var(--ey)*4) 0 #9F2F00,calc(var(--ex)*5) calc(var(--ey)*5) 0 #902A00,calc(var(--ex)*6) calc(var(--ey)*6) 14px rgba(60,14,0,.35)}
+  .hb3-signal .sub-signal{text-shadow:calc(var(--ex)*1) calc(var(--ey)*1) 0 #E9E9E9,calc(var(--ex)*2) calc(var(--ey)*2) 0 #DCDCDC,calc(var(--ex)*3) calc(var(--ey)*3) 0 #CFCFCF,calc(var(--ex)*4) calc(var(--ey)*4) 0 #C2C2C2,calc(var(--ex)*5) calc(var(--ey)*5) 0 #B5B5B5,calc(var(--ex)*6) calc(var(--ey)*6) 0 #A8A8A8,calc(var(--ex)*7) calc(var(--ey)*7) 18px rgba(60,14,0,.4)}
+}
+@media (min-width:701px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){.hb3-scatter{transform:none}}
 </style>
 
 <!-- Analytics (GA4) -->
@@ -890,12 +906,12 @@ gtag('config', 'G-BK9KMW79VY', { send_page_view: false });
   <button class="mm-jump" role="menuitem" onclick="toggleMenu(false);kfJump()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Jump to anything<kbd>/</kbd></button>
 </div>
 
-<button class="kf-badge" onclick="kfBadgeClick(this)" aria-label="About Kieran Fielder, Brand Copywriter">
+<button class="kf-badge" onclick="kfBadgeClick(this)" aria-label="Receive Signal, the weekly newsletter">
   <span class="kf-circle">
     <span class="kf-ping" aria-hidden="true"></span>
-    <span class="kf-mark">KF<svg class="kf-pulse" viewBox="0 0 26 10" fill="none" aria-hidden="true"><path d="M0 5H6L8 1L11 9L13 5H26" stroke="var(--orange)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="kf-mark"><span class="kf-word">Signal<i>.</i></span><svg class="kf-pulse" viewBox="0 0 26 10" fill="none" aria-hidden="true"><path d="M0 5H6L8 1L11 9L13 5H26" stroke="var(--orange)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </span>
-  <span class="kf-label">Kieran Fielder — Brand Copywriter</span>
+  <span class="kf-label">The weekly newsletter</span>
 </button>
 
 <!-- BOTTOM BAR. On the home hero it is the Signal sign-up; scroll down (or open another page) and it becomes the
@@ -1566,7 +1582,7 @@ function kfBadgeClick(el) {
   el.classList.remove('kf-pinging');
   void el.offsetWidth;
   el.classList.add('kf-pinging');
-  go('home', 'about');
+  kfSignup(true); // the circle is Signal: it opens the sign-up
 }
 
 
@@ -1969,6 +1985,7 @@ go('home');
   const set = (on) => {
     bar.classList.toggle('signup', on);
     bar.classList.toggle('manual', on && manual);
+    document.body.classList.toggle('bar-signup', on);
     if (!on && document.activeElement === input) input.blur();
   };
   const paint = () => {
@@ -2153,6 +2170,37 @@ const KF_ISSUES = [];
   if (m && !none) kfIssue(m[1]);
 })();
 
+
+// Hero depth (laptops with a mouse): the headline has solid, extruded letters; the extrusion falls away from the
+// cursor as if lit by it, and the block tilts gently toward it. Eases back when the mouse leaves. Still with reduced motion.
+(function () {
+  const hero = document.getElementById('hero');
+  const sc = hero && hero.querySelector('.hb3-scatter');
+  if (!hero || !sc) return;
+  const fine = matchMedia('(min-width:701px) and (hover:hover) and (pointer:fine)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+  const apply = () => {
+    hero.style.setProperty('--ex', (1 - x * 0.6).toFixed(3) + 'px'); // depth stays between about 2px and 10px
+    hero.style.setProperty('--ey', (1.2 - y * 0.5).toFixed(3) + 'px');
+    sc.style.setProperty('--rx', (-y * 4).toFixed(2) + 'deg');
+    sc.style.setProperty('--ry', (x * 5).toFixed(2) + 'deg');
+  };
+  const tick = () => {
+    x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+    apply();
+    raf = Math.abs(tx - x) > 0.002 || Math.abs(ty - y) > 0.002 ? requestAnimationFrame(tick) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  hero.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || !fine.matches || still.matches) return;
+    const r = hero.getBoundingClientRect();
+    tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+    ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+    kick();
+  });
+  hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
+})();
 // Blur reveal: every line in "What is Signal?" (and the newsletter promise and footer lines) comes into focus word
 // by word as it scrolls up the screen, finishing by about 40% of the way down, or wherever the page end allows.
 // Card text only does this on phones, where the cards stack; on laptops the cards drift past and stay sharp.
@@ -2188,28 +2236,36 @@ const KF_ISSUES = [];
   const sets = [];
   Q.forEach((q) => document.querySelectorAll(q).forEach((el) => sets.push({ el, spans: split(el), card: !!el.closest('.se-framework-item') })));
   if (!sets.length) return;
-  const K = 3; // words changing focus at once
-  const clear = (spans) => spans.forEach((sp) => { sp.style.opacity = ''; sp.style.filter = ''; sp.style.transform = ''; });
+  const K = 4; // words changing focus at once
+  // A line starts to sharpen as it enters the bottom of the screen and is fully sharp by 65% of the way down
+  // (or wherever the end of the page lets it reach), so it reads clearly while it is still low on the screen.
+  const START = 1.0, END = 0.65;
+  sets.forEach((st) => { st.last = new Array(st.spans.length).fill(1); });
+  const paint = (st, i, k) => {
+    if (st.last[i] === k) return; // only touch words whose state changed
+    st.last[i] = k;
+    const sp = st.spans[i];
+    if (k >= 1) { sp.style.opacity = ''; sp.style.filter = ''; sp.style.transform = ''; return; }
+    sp.style.opacity = (0.12 + 0.88 * k).toFixed(3);
+    sp.style.filter = 'blur(' + ((1 - k) * 8).toFixed(1) + 'px)';
+    sp.style.transform = 'translateY(' + ((1 - k) * 0.16).toFixed(3) + 'em)';
+  };
   let ticking = false;
   function update() {
     ticking = false;
-    const vh = innerHeight, maxScroll = document.documentElement.scrollHeight - vh;
-    for (const { el, spans, card } of sets) {
-      if (card && !phone.matches) { clear(spans); continue; }
-      if (!el.offsetParent) continue;
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) continue;
-      const start = vh * 0.92;
-      const end = Math.min(start - 60, Math.max(vh * 0.42, r.top - (maxScroll - scrollY)));
+    const vh = innerHeight, maxScroll = document.documentElement.scrollHeight - vh, sy = scrollY;
+    // Read every position first, then write, so the page is laid out once per frame.
+    const reads = sets.map((st) => ((st.card && !phone.matches) || !st.el.offsetParent ? null : st.el.getBoundingClientRect()));
+    sets.forEach((st, n) => {
+      if (st.card && !phone.matches) { st.spans.forEach((_, i) => paint(st, i, 1)); return; }
+      const r = reads[n];
+      if (!r || r.bottom < -100 || r.top > vh + 100) return;
+      const start = vh * START;
+      const end = Math.min(start - 60, Math.max(vh * END, r.top - (maxScroll - sy)));
       const pr = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
-      const t = pr * (spans.length + K);
-      spans.forEach((sp, i) => {
-        const k = Math.max(0, Math.min(1, (t - i) / K));
-        sp.style.opacity = k >= 1 ? '' : (0.12 + 0.88 * k).toFixed(3);
-        sp.style.filter = k >= 1 ? '' : `blur(${((1 - k) * 10).toFixed(2)}px)`;
-        sp.style.transform = k >= 1 ? '' : `translateY(${((1 - k) * 0.18).toFixed(3)}em)`;
-      });
-    }
+      const t = pr * (st.spans.length + K);
+      st.spans.forEach((_, i) => paint(st, i, Math.round(Math.max(0, Math.min(1, (t - i) / K)) * 40) / 40));
+    });
   }
   const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   window.addEventListener('scroll', queue, { passive: true });
