@@ -862,15 +862,6 @@ footer .seam-tex{height:72px}
 .kf-badge{transition:bottom .3s ease}
 @media (min-width:701px){.bar-signup .kf-badge{bottom:96px}}
 @media (max-width:900px){.kf-word{font-size:11px}}
-/* HERO DEPTH (laptops with a mouse). Extruded letters: the ink lines get darker-orange sides, "Signal" gets light grey
-   sides; --ex/--ey (set by the script) point the depth away from the cursor, and the block tilts slightly toward it. */
-@media (min-width:701px) and (hover:hover) and (pointer:fine){
-  #hero{--ex:1px;--ey:1.2px}
-  .hb3-scatter{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
-  .hb3-b,.hb3-c,.hb3-d,.hb3-signal{text-shadow:calc(var(--ex)*1) calc(var(--ey)*1) 0 #CC3D00,calc(var(--ex)*2) calc(var(--ey)*2) 0 #BD3800,calc(var(--ex)*3) calc(var(--ey)*3) 0 #AE3400,calc(var(--ex)*4) calc(var(--ey)*4) 0 #9F2F00,calc(var(--ex)*5) calc(var(--ey)*5) 0 #902A00,calc(var(--ex)*6) calc(var(--ey)*6) 14px rgba(60,14,0,.35)}
-  .hb3-signal .sub-signal{text-shadow:calc(var(--ex)*1) calc(var(--ey)*1) 0 #E9E9E9,calc(var(--ex)*2) calc(var(--ey)*2) 0 #DCDCDC,calc(var(--ex)*3) calc(var(--ey)*3) 0 #CFCFCF,calc(var(--ex)*4) calc(var(--ey)*4) 0 #C2C2C2,calc(var(--ex)*5) calc(var(--ey)*5) 0 #B5B5B5,calc(var(--ex)*6) calc(var(--ey)*6) 0 #A8A8A8,calc(var(--ex)*7) calc(var(--ey)*7) 18px rgba(60,14,0,.4)}
-}
-@media (min-width:701px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){.hb3-scatter{transform:none}}
 </style>
 
 <!-- Analytics (GA4) -->
@@ -2170,37 +2161,6 @@ const KF_ISSUES = [];
   if (m && !none) kfIssue(m[1]);
 })();
 
-
-// Hero depth (laptops with a mouse): the headline has solid, extruded letters; the extrusion falls away from the
-// cursor as if lit by it, and the block tilts gently toward it. Eases back when the mouse leaves. Still with reduced motion.
-(function () {
-  const hero = document.getElementById('hero');
-  const sc = hero && hero.querySelector('.hb3-scatter');
-  if (!hero || !sc) return;
-  const fine = matchMedia('(min-width:701px) and (hover:hover) and (pointer:fine)');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-  const apply = () => {
-    hero.style.setProperty('--ex', (1 - x * 0.6).toFixed(3) + 'px'); // depth stays between about 2px and 10px
-    hero.style.setProperty('--ey', (1.2 - y * 0.5).toFixed(3) + 'px');
-    sc.style.setProperty('--rx', (-y * 4).toFixed(2) + 'deg');
-    sc.style.setProperty('--ry', (x * 5).toFixed(2) + 'deg');
-  };
-  const tick = () => {
-    x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-    apply();
-    raf = Math.abs(tx - x) > 0.002 || Math.abs(ty - y) > 0.002 ? requestAnimationFrame(tick) : 0;
-  };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  hero.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse' || !fine.matches || still.matches) return;
-    const r = hero.getBoundingClientRect();
-    tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
-    ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
-    kick();
-  });
-  hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
-})();
 // Blur reveal: every line in "What is Signal?" (and the newsletter promise and footer lines) comes into focus word
 // by word as it scrolls up the screen, finishing by about 40% of the way down, or wherever the page end allows.
 // Card text only does this on phones, where the cards stack; on laptops the cards drift past and stay sharp.
